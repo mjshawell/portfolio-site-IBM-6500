@@ -35,6 +35,370 @@
     "text": "What I am doing about it\n\n\n\n\n\n\n\nFinding\nAction\n\n\n\n\nSource of Direct traffic is invisible\nAdd UTM parameters to every shared link; use a consistent naming convention\n\n\nOrganic social sessions bounce quickly\nLink directly to the most relevant project page instead of the homepage\n\n\nSearch traffic is nearly zero\nSubmit the sitemap, link Search Console, and add descriptive titles and meta descriptions on every page\n\n\nSmall sample\nRe-pull the data monthly and review trends after 6 months, not 90 days\n\n\n\nNext: audience and top pages →"
   },
   {
+    "objectID": "deck-regression.html",
+    "href": "deck-regression.html",
+    "title": "Deck: What Drives Conversion Rates?",
+    "section": "",
+    "text": "IBM 6510 Econometrics · Team: Luis Berumen, Mickyas Shawel, Aldo Naranjo, Jake Evans · May 2026 · My role: model specification."
+  },
+  {
+    "objectID": "deck-regression.html#summary-of-the-project",
+    "href": "deck-regression.html#summary-of-the-project",
+    "title": "Deck: What Drives Conversion Rates?",
+    "section": "Summary of the project",
+    "text": "Summary of the project\n\n\n\n\n\n\n\nDependent variable\nConversion rate\n\n\nKey variables\nClicks, impressions, engagement score\n\n\nControls\nAcquisition cost, duration, campaign type, channel used\n\n\nData\nKaggle marketing campaign performance dataset, N = 200,000, cross-sectional, 8 of 16 variables used\n\n\nEstimation\nOLS with heteroskedasticity-robust (HC1) standard errors\n\n\nTools\nR, Quarto, RevealJS"
+  },
+  {
+    "objectID": "deck-regression.html#what-we-found",
+    "href": "deck-regression.html#what-we-found",
+    "title": "Deck: What Drives Conversion Rates?",
+    "section": "What we found",
+    "text": "What we found\n\nNo variable significantly explains conversion rate. All coefficients were near zero and adjusted R² was about 0.\nThe result held across robustness checks, such as dropping variables or restricting the sample.\nDiagnostics were clean: the Breusch-Pagan test showed homoscedasticity, all VIFs were about 1.0, and there were no outliers.\nThe Influencer dummy was marginally significant at 10%. We treated this as a likely large-sample artifact rather than a finding."
+  },
+  {
+    "objectID": "deck-regression.html#why-the-null-result-is-the-honest-result",
+    "href": "deck-regression.html#why-the-null-result-is-the-honest-result",
+    "title": "Deck: What Drives Conversion Rates?",
+    "section": "Why the null result is the honest result",
+    "text": "Why the null result is the honest result\nThe dataset is synthetic, and its variables appear to have been generated independently, so a well-specified model should return nothing. We said so explicitly in the deck and listed the threats to validity: omitted variable bias, functional form, measurement error in the engagement score, sample selection and simultaneous causality.\nThe practical recommendation: before optimizing campaign mix, invest in tracking that links ad exposure to individual-level conversions. The specification, cleaning pipeline and diagnostics are a reusable framework for real campaign data. Next steps we proposed were log transformations, interaction terms (for example engagement score × campaign type) and instrumental variables.\nBack to Marketing Analytics →"
+  },
+  {
+    "objectID": "traffic-methodology.html",
+    "href": "traffic-methodology.html",
+    "title": "Traffic Analytics: Methodology & Codebook",
+    "section": "",
+    "text": "Item\nDetail\n\n\n\n\nTool\nGoogle Analytics 4 (GA4)\n\n\nProperty\nPortfolio property for mickyas.com\n\n\nDate range\nSep 17, 2026 to Dec 15, 2026 (last 90 days at the time of the pull)\n\n\nPulled on\nDec 16, 2026\n\n\nReports used\nTraffic acquisition (session primary channel group), Pages and screens (page path), Demographic details (country), Tech details (browser)\n\n\nSampling\nGA4 reported that each report used 100% of available data\n\n\nDate range filter\nNone beyond the 90-day range; All Users segment"
+  },
+  {
+    "objectID": "traffic-methodology.html#data-source",
+    "href": "traffic-methodology.html#data-source",
+    "title": "Traffic Analytics: Methodology & Codebook",
+    "section": "",
+    "text": "Item\nDetail\n\n\n\n\nTool\nGoogle Analytics 4 (GA4)\n\n\nProperty\nPortfolio property for mickyas.com\n\n\nDate range\nSep 17, 2026 to Dec 15, 2026 (last 90 days at the time of the pull)\n\n\nPulled on\nDec 16, 2026\n\n\nReports used\nTraffic acquisition (session primary channel group), Pages and screens (page path), Demographic details (country), Tech details (browser)\n\n\nSampling\nGA4 reported that each report used 100% of available data\n\n\nDate range filter\nNone beyond the 90-day range; All Users segment"
+  },
+  {
+    "objectID": "traffic-methodology.html#process",
+    "href": "traffic-methodology.html#process",
+    "title": "Traffic Analytics: Methodology & Codebook",
+    "section": "Process",
+    "text": "Process\n\nOpen each standard GA4 report with the date range set to the last 90 days.\nCopy the table values into the CSV files in the data/ folder of the repository, one file per report.\nRun python scripts/make_charts.py to rebuild the chart images and table snippets from those CSV files, then re-render the site with quarto render.\n\nTo refresh the numbers, repeat steps 1 and 2 with a new date range and re-render the site."
+  },
+  {
+    "objectID": "traffic-methodology.html#codebook",
+    "href": "traffic-methodology.html#codebook",
+    "title": "Traffic Analytics: Methodology & Codebook",
+    "section": "Codebook",
+    "text": "Codebook\n\n\n\n\n\n\n\n\nFile\nField\nDefinition\n\n\n\n\nchannels.csv\nchannel\nGA4 default channel group for the session’s primary source\n\n\n\nsessions\nNumber of sessions that began in the period\n\n\n\nengaged_sessions\nSessions lasting 10+ seconds, or with a key event, or with 2+ page views (GA4 definition)\n\n\n\nengagement_rate_pct\nengaged_sessions / sessions × 100\n\n\n\navg_engagement_sec\nAverage engagement time per session, in seconds\n\n\n\nevents_per_session\nEvents divided by sessions\n\n\n\nkey_events\nEvents marked as key events (conversions) in GA4\n\n\npages.csv\npage_path\nURL path of the page, without the domain\n\n\n\nviews\nNumber of times the page was viewed\n\n\n\nactive_users\nUsers with an engaged session who viewed the page\n\n\n\navg_engagement_sec\nAverage engagement time per active user, in seconds\n\n\ncountries.csv\ncountry\nCountry derived from IP address; (not set) means GA4 could not determine it\n\n\n\nactive_users\nUsers with an engaged session or a first visit during the period\n\n\n\nnew_users\nUsers whose first visit was in the period\n\n\n\nengaged_sessions\nAs above\n\n\nbrowsers.csv\nbrowser\nBrowser reported by the user agent\n\n\n\nother fields\nAs above\n\n\nsummary.csv\nmetric, value\nProperty-level totals for the same 90 days"
+  },
+  {
+    "objectID": "traffic-methodology.html#limitations",
+    "href": "traffic-methodology.html#limitations",
+    "title": "Traffic Analytics: Methodology & Codebook",
+    "section": "Limitations",
+    "text": "Limitations\n\nSmall sample. With 55 sessions, percentages move a lot when a single visit changes. Treat them as directional.\nPossible non-human traffic. GA4 filters known bots but not all automated traffic. Low-engagement sessions from unusual countries may be crawlers.\nChannel attribution may be imperfect. The Paid Search and Unassigned sessions (6 of 55) do not match any campaign I run, which points to link tagging or referrer issues.\nManual collection. Values were copied from the GA4 interface rather than pulled through the API, so the pull should be re-done and spot-checked before each update.\nConsent and privacy. No personal data is published. GA4 collects pseudonymous identifiers and approximate location."
+  },
+  {
+    "objectID": "traffic-methodology.html#optional-refreshing-the-data-with-the-ga4-data-api-in-r",
+    "href": "traffic-methodology.html#optional-refreshing-the-data-with-the-ga4-data-api-in-r",
+    "title": "Traffic Analytics: Methodology & Codebook",
+    "section": "Optional: refreshing the data with the GA4 Data API in R",
+    "text": "Optional: refreshing the data with the GA4 Data API in R\nThe chunk below is shown for reference and is not executed when this site renders. It needs a Google account with access to the property and the property ID.\nlibrary(googleAnalyticsR)\nga_auth()\nchannels &lt;- ga_data(\n  propertyId = \"YOUR_PROPERTY_ID\",\n  metrics    = c(\"sessions\", \"engagedSessions\", \"keyEvents\"),\n  dimensions = c(\"sessionDefaultChannelGroup\"),\n  date_range = c(\"2026-09-17\", \"2026-12-15\")\n)\nreadr::write_csv(channels, \"data/channels.csv\")"
+  },
+  {
+    "objectID": "dashboard-tableau.html",
+    "href": "dashboard-tableau.html",
+    "title": "Tableau Attribution Dashboard: Meridian CloudOps",
+    "section": "",
+    "text": "An interactive KPI and attribution dashboard built in Tableau on a fictional B2B SaaS dataset (Meridian CloudOps). GA4, Looker Studio and Google Sheets supported the work.\nOpen the workbook in Tableau Desktop or Tableau Reader. A Tableau Public link can be added here once the workbook is published."
+  },
+  {
+    "objectID": "dashboard-tableau.html#what-is-in-the-workbook",
+    "href": "dashboard-tableau.html#what-is-in-the-workbook",
+    "title": "Tableau Attribution Dashboard: Meridian CloudOps",
+    "section": "What is in the workbook",
+    "text": "What is in the workbook\n\n14 worksheets: Monthly Pipeline, Pipeline Overview, Pipeline Velocity, Win Rate by Channel, Volume vs. Win Rate, CAC Efficiency by Channel, Cohort Win Rate Heatmap, Industry × Region Heatmap, ARR Distribution by Tier, ARR vs. Cycle Time, Discount vs. Renewal, Account Manager Performance, Risk Segmentation and Metric Explorer\n2 parameters (a metric selector and an ARR threshold) and 12 calculated fields, including CAC efficiency, win rate and pipeline velocity\nOne dashboard with filter actions (click a channel to filter the other views)\nA five-point Tableau Story"
+  },
+  {
+    "objectID": "dashboard-tableau.html#the-story-point-by-point",
+    "href": "dashboard-tableau.html#the-story-point-by-point",
+    "title": "Tableau Attribution Dashboard: Meridian CloudOps",
+    "section": "The story, point by point",
+    "text": "The story, point by point\n\nMeridian’s pipeline grew steadily, but win rates vary dramatically by channel.\nPaid Digital generates the most pipeline but converts at only 11.6%, about one-third the rate of Partner Referral.\nPartner Referral costs $0.04 per ARR dollar versus $0.12 for Outbound Sales, a 3x efficiency gap.\nA significant portion of ARR sits in At-Risk accounts that need immediate Customer Success intervention.\nAn interactive view to explore pipeline dynamics by channel, industry and deal size.\n\n\nWhy it matters for marketing. Volume is not efficiency. A channel that fills the pipeline can still be the most expensive way to win revenue, which is the core question of attribution and budget allocation.\n\nBack to Marketing Analytics →"
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Mickyas Shawel · Los Angeles, CA · mjshawell@gmail.com · mickyas.com · GitHub"
+  },
+  {
+    "objectID": "resume.html#summary",
+    "href": "resume.html#summary",
+    "title": "Resume",
+    "section": "Summary",
+    "text": "Summary\nMarketing data and analytics professional with 3+ years of experience across paid media, social content, email marketing and campaign analytics. Builds reusable analytics layers in BigQuery, validates tracking in GA4, and reports in Looker Studio and Tableau. Reduced cost per lead by 25% through structured paid media optimization. Completing an M.S. in Digital Marketing at Cal Poly Pomona (expected 2027)."
+  },
+  {
+    "objectID": "resume.html#experience",
+    "href": "resume.html#experience",
+    "title": "Resume",
+    "section": "Experience",
+    "text": "Experience\n\n\n\nCal Poly Pomona · Pomona, CA\n\n\nMarketing Analytics Specialist, Center for Customer Insights and Digital Marketing (CCIDM)\nMarketing analytics support for the center.\n\n\n\n\n2025 – Present · Pasadena, CA\n\n\nMarketing Intern, Performance & Strategy: Dominant Creative\n\nSupport social media content development: researching trends, drafting copy and building visual templates in Canva aligned with client brand guidelines\nAssist with content across Facebook, Instagram and other platforms and compile engagement reports that inform content strategy\nContribute to email marketing, including newsletter content and campaign scheduling\nRun keyword and audience research for paid and organic strategy\n\n\n\n\n\n2023 – 2025 · San Dimas, CA\n\n\nPerformance Marketing & Growth Lead: Sandersbrian\n\nDeveloped and ran multi-channel campaigns across paid social, email and landing pages with consistent brand voice\nCreated and edited short-form video content for social media\nBuilt and maintained a content calendar aligned with campaign goals and launches\nWrote email copy, built templates and supported automation workflows\nMonitored CTR, open rate, reach and engagement; recommended data-driven optimizations\nReduced cost per lead by 25% through structured paid media optimization\n\n\n\n\n\nConsulting\n\n\nWellness Ranch Therapy (Wellness Ranch Equine Assisted Therapy)\nSEO audit, keyword strategy, structured data and a technical optimization framework; digital growth strategy including audience segmentation, content flow design and analytics tracking.\n\n\n\n\nStartup\n\n\nCo-Founder & Chief Marketing Officer: TrynaGo\nSocial plans discovery app; marketing and launch strategy, plus a conceptual recommendation and event discovery architecture (SQL, R, React, Figma)."
+  },
+  {
+    "objectID": "resume.html#education",
+    "href": "resume.html#education",
+    "title": "Resume",
+    "section": "Education",
+    "text": "Education\n\nM.S., Digital Marketing, California State Polytechnic University, Pomona. Expected 2027\nB.S., Business Administration, Marketing Management, California State Polytechnic University, Pomona"
+  },
+  {
+    "objectID": "resume.html#certifications",
+    "href": "resume.html#certifications",
+    "title": "Resume",
+    "section": "Certifications",
+    "text": "Certifications\nGoogle Analytics 4 · Google Ads · Campaign Manager 360 · HubSpot (Reporting, Inbound) · Hootsuite · Semrush · The Trade Desk Edge · Excel PivotTables (Maven Analytics) · DataCamp SQL (Introduction to SQL, Introduction to BigQuery, Intermediate SQL) · LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio"
+  },
+  {
+    "objectID": "resume.html#technical-skills",
+    "href": "resume.html#technical-skills",
+    "title": "Resume",
+    "section": "Technical skills",
+    "text": "Technical skills\n\n\n\n\n\n\n\nArea\nTools\n\n\n\n\nAnalytics & data\nGA4, BigQuery, SQL, Looker Studio, Tableau, R, Quarto, Excel, Google Sheets\n\n\nModeling\nRegression (OLS), media mix modeling, attribution concepts\n\n\nPaid & social\nMeta Ads, Google Ads, Campaign Manager 360, Hootsuite, Canva\n\n\nSEO & email\nSemrush, Google Search Console, schema markup, HubSpot\n\n\nTracking & QA\nMeta Pixel, GA4 event validation, UTM governance"
+  },
+  {
+    "objectID": "deck-iovate.html#the-engagement",
+    "href": "deck-iovate.html#the-engagement",
+    "title": "Iovate Health Sciences: Q1 Creative Overview",
+    "section": "The engagement",
+    "text": "The engagement\nA Q1 creative program for three consumer nutrition brands under Iovate Health Sciences, delivered through Dominant Creative:\n\nMuscleTech\nSix Star\nHydroxycut\n\nSummary of scope and process. Client creative and copy are not shown."
+  },
+  {
+    "objectID": "deck-iovate.html#two-phases",
+    "href": "deck-iovate.html#two-phases",
+    "title": "Iovate Health Sciences: Q1 Creative Overview",
+    "section": "Two phases",
+    "text": "Two phases\n\n\n\nPhase 1\n\n\nJanuary launch release (awareness)\n\n\n\n\nPhase 2\n\n\nFeb/March refresh shifting to visible payoff\n\n\n\n\n\nPhase 1 had no shoot or post-production budget; the talent and product asset library was insufficient, so the team combined stock and client assets with heavy retouching and color work\nPhase 2 messaging: discipline plus clean science leads to progress, confidence and momentum"
+  },
+  {
+    "objectID": "deck-iovate.html#scoped-deliverables-per-brand",
+    "href": "deck-iovate.html#scoped-deliverables-per-brand",
+    "title": "Iovate Health Sciences: Q1 Creative Overview",
+    "section": "Scoped deliverables (per brand)",
+    "text": "Scoped deliverables (per brand)\n\n\n\n\n\n\n\nChannel\nScope\n\n\n\n\nOnline video\nAwareness, consideration and conversion spots in YouTube and Meta sizes; about 6 unique spots (20 to 23 assets) at launch, 3 (10 assets) in the refresh\n\n\nRetail media\n:15 CTV (Walmart) and :15 website-CTA video\n\n\nPaid and organic social\nCarousel and static ads in multiple sizes; 51 assets at launch, 33 in the refresh\n\n\nDisplay\nIAB banners in 4 sizes\n\n\nLanding page\nConcepts and recommendations; client built in-house\n\n\nEmail\nProduced by the client in-house\n\n\nEarned media idea\nConcept presented; execution pending budget"
+  },
+  {
+    "objectID": "deck-iovate.html#funnel-based-asset-structure",
+    "href": "deck-iovate.html#funnel-based-asset-structure",
+    "title": "Iovate Health Sciences: Q1 Creative Overview",
+    "section": "Funnel-based asset structure",
+    "text": "Funnel-based asset structure\nEvery channel’s creative was organized by funnel stage, with a distinct message and call to action at each:\n\nTop of funnel: brand and credibility\nMiddle of funnel: science and proof\nBottom of funnel: direct call to try the product\n\nAssets were built in 1x1 and 4x5 for social, with carousels mapped to the same three stages."
+  },
+  {
+    "objectID": "deck-iovate.html#compliance",
+    "href": "deck-iovate.html#compliance",
+    "title": "Iovate Health Sciences: Q1 Creative Overview",
+    "section": "Compliance",
+    "text": "Compliance\nSupplement advertising needs legal review on every claim. Assets carried required disclaimers, so briefs, version control and a tracked approval path kept the schedule on track."
+  },
+  {
+    "objectID": "deck-iovate.html#takeaways",
+    "href": "deck-iovate.html#takeaways",
+    "title": "Iovate Health Sciences: Q1 Creative Overview",
+    "section": "Takeaways",
+    "text": "Takeaways\n\nScope clarity per channel and per phase prevents rework\nA funnel-stage structure makes testing and reporting straightforward\nConstrained asset libraries can still ship with disciplined post-production"
+  },
+  {
+    "objectID": "marketing-analytics.html",
+    "href": "marketing-analytics.html",
+    "title": "Marketing Analytics",
+    "section": "",
+    "text": "This is the core of my portfolio: building the data layer, validating it, and turning it into answers a marketing team can act on."
+  },
+  {
+    "objectID": "marketing-analytics.html#ga4-analytics-mart-v1",
+    "href": "marketing-analytics.html#ga4-analytics-mart-v1",
+    "title": "Marketing Analytics",
+    "section": "GA4 Analytics Mart v1",
+    "text": "GA4 Analytics Mart v1\n\nOne line: I turned 4.3 million raw GA4 events into a session-level mart and a daily KPI view in BigQuery, then proved the totals match the raw export.\n\nThe problem. The GA4 export stores one row per event with most useful fields buried in a repeated event_params record. Every report needs the same UNNEST logic, and small differences produce numbers that do not match across a team.\nThe design. Two BigQuery views built on Google’s public GA4 sample e-commerce dataset (Nov 1, 2020 to Jan 31, 2021):\n\n\n\n\n\n\n\n\nView\nGrain (one row per…)\nPurpose\n\n\n\n\nmart_sessions\nSession (user_pseudo_id + ga_session_id)\nFlexible analysis by channel, landing page, device and country\n\n\nmart_daily_kpis\nDay × channel group × device\nFast, additive KPIs for Looker Studio with no UNNEST\n\n\n\nValidation. Every total was reconciled to the raw events:\n\n\n\nCheck\nRaw export\nMart\n\n\n\n\nEvents\n4,295,584\n4,295,584\n\n\nPage views\n1,350,428\n1,350,428\n\n\nPurchase events\n5,692\n5,692\n\n\nRevenue (USD)\n362,165.0\n362,165.0\n\n\nDays covered\n92\n92\n\n\n\nA bug the validation caught. My first transaction count was 5,258 against 4,451 distinct IDs in the raw data. The cause: 883 purchase events carried the literal transaction ID (not set) and 23 were NULL. I excluded those from transactions, added a separate purchase_events field, and re-ran the checks. The mart now shows 4,466 transactions against 4,451 distinct IDs in the raw data, a +0.34% difference that I documented as a known limitation.\nWhat the data shows. Of 360,129 sessions, 21.4% viewed an item, 4.2% added to cart, 3.1% began checkout and 1.35% purchased. About 41% of purchasing sessions had no add_to_cart event in the same session, so the funnel should be read as step reach, not step-to-step conversion.\n\n\n\nShare of sessions reaching each funnel step: 100% sessions, 21.39% view_item, 4.22% add_to_cart, 3.08% begin_checkout, 1.35% purchase\n\n\nCaveats I documented: traffic source in the sample export is user-level first touch, not session-level; revenue sums raw purchase events, so repeated events for one transaction can inflate it compared with GA4’s interface; and users is not additive across rows.\nFull Milestone 5 report →"
+  },
+  {
+    "objectID": "marketing-analytics.html#advanced-bigquery",
+    "href": "marketing-analytics.html#advanced-bigquery",
+    "title": "Marketing Analytics",
+    "section": "Advanced BigQuery for GA4",
+    "text": "Advanced BigQuery for GA4\nAlongside the mart, I worked through intermediate and advanced BigQuery patterns on the same dataset and documented each query with its output:\n\nCTEs to structure logic (total vs. new users)\nUNNEST two ways: scalar extraction from event_params, and flattening items, where the grain changes from event to item row\nARRAY_AGG / STRING_AGG to build session-level cart summaries\nLEFT JOIN of daily users to daily purchases for a conversion rate, with NULLIF to protect against division by zero\nWindow functions with QUALIFY for top-N events per day and a rolling 7-day average of purchases\nAPPROX_COUNT_DISTINCT for cost-efficient distinct counts\n\nRead the Lecture 2 report →"
+  },
+  {
+    "objectID": "marketing-analytics.html#media-mix-modeling",
+    "href": "marketing-analytics.html#media-mix-modeling",
+    "title": "Marketing Analytics",
+    "section": "Media Mix Modeling",
+    "text": "Media Mix Modeling\nI developed a media mix model using regression analysis in R to evaluate channel effectiveness, estimate each channel’s revenue contribution and inform budget allocation. The accompanying coursework analysis covered the ideas that make MMM more than a regression: diminishing returns, adstock (carry-over effects), channel interaction effects and incrementality.\nTools: R, RStudio, Quarto, regression analysis, budget optimization, data visualization.\n\nData: simulated weekly data for 52 weeks across six channels (Paid Search, Paid Social, Display, Video, Influencer, Email), with promotion, price, competitor and seasonality controls.\nMethod: adstock transformation (decay 0.5) and Hill saturation for diminishing returns, then a linear regression of revenue on the transformed channels and controls.\nFit: R² 0.933, adjusted R² 0.915. Promotion, seasonality and price were significant; most individual channel coefficients were not, so the budget recommendations are tentative.\n\nOpen the MMM write-up →"
+  },
+  {
+    "objectID": "marketing-analytics.html#attribution-dashboard",
+    "href": "marketing-analytics.html#attribution-dashboard",
+    "title": "Marketing Analytics",
+    "section": "Marketing attribution dashboard",
+    "text": "Marketing attribution dashboard\nAn interactive KPI and attribution dashboard in Tableau (with GA4, Looker Studio and Google Sheets as supporting tools). The Meridian CloudOps workbook, built on a fictional B2B SaaS dataset, includes 14 worksheets, 2 parameters, 12 calculated fields, a dashboard with filter actions and a five-point Tableau Story.\nSee the story and download the workbook →"
+  },
+  {
+    "objectID": "marketing-analytics.html#econometrics",
+    "href": "marketing-analytics.html#econometrics",
+    "title": "Marketing Analytics",
+    "section": "Regression analysis of campaign performance",
+    "text": "Regression analysis of campaign performance\nFor a graduate econometrics course (IBM 6510), our team asked: what drives conversion rates in digital marketing campaigns? We used OLS regression in R on a Kaggle campaign-performance dataset (200,000 campaigns) and delivered a Quarto report and a RevealJS presentation. The course work also covered omitted variable bias, heteroskedasticity, interaction terms and threats to internal validity, the issues that decide whether a marketing regression can be trusted.\nView the RevealJS deck →"
+  },
+  {
+    "objectID": "marketing-analytics.html#learning",
+    "href": "marketing-analytics.html#learning",
+    "title": "Marketing Analytics",
+    "section": "Learning & certifications",
+    "text": "Learning & certifications\n\nDataCamp: Introduction to SQLDataCamp: Introduction to BigQueryDataCamp: Intermediate SQLLinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker StudioGoogle Analytics 4Campaign Manager 360HubSpot ReportingExcel PivotTables (Maven Analytics)"
+  },
+  {
+    "objectID": "deck-mmm.html",
+    "href": "deck-mmm.html",
+    "title": "Media Mix Modeling",
+    "section": "",
+    "text": "A regression-based media mix model (MMM) that estimates how six paid channels contribute to weekly revenue and recommends how to move budget between them. Tools: R, tidyverse, knitr, ggplot2, Quarto."
+  },
+  {
+    "objectID": "deck-mmm.html#approach",
+    "href": "deck-mmm.html#approach",
+    "title": "Media Mix Modeling",
+    "section": "Approach",
+    "text": "Approach\n\nAdstock (decay rate 0.5) so spend keeps working in the weeks after it runs.\nHill saturation (alpha 1.2, gamma 50,000) so each extra dollar returns less than the last.\nLinear regression of weekly revenue on the transformed channel variables plus controls: promotions, price index, competitor index and seasonality."
+  },
+  {
+    "objectID": "deck-mmm.html#data",
+    "href": "deck-mmm.html#data",
+    "title": "Media Mix Modeling",
+    "section": "Data",
+    "text": "Data\nSimulated weekly data for 52 weeks and six channels. Because the data is simulated, this project demonstrates the method; it does not describe a real company’s media performance.\n\n\n\nChannel\nAverage weekly spend\n\n\n\n\nPaid Search\n$66,518\n\n\nPaid Social\n$46,120\n\n\nVideo\n$38,961\n\n\nDisplay\n$30,064\n\n\nInfluencer\n$23,404\n\n\nEmail\n$9,296"
+  },
+  {
+    "objectID": "deck-mmm.html#results",
+    "href": "deck-mmm.html#results",
+    "title": "Media Mix Modeling",
+    "section": "Results",
+    "text": "Results\n\nFit: R² 0.933, adjusted R² 0.915, F-statistic 50.6.\nSignificant drivers: promotion, seasonality and the price index.\nChannel coefficients: most were not individually significant (Paid Search was closest, p = 0.076)."
+  },
+  {
+    "objectID": "deck-mmm.html#budget-recommendation-weekly",
+    "href": "deck-mmm.html#budget-recommendation-weekly",
+    "title": "Media Mix Modeling",
+    "section": "Budget recommendation (weekly)",
+    "text": "Budget recommendation (weekly)\n\n\n\nChannel\nChange\n\n\n\n\nVideo\n+$11,626\n\n\nInfluencer\n+$7,021\n\n\nEmail\n+$2,789\n\n\nPaid Social\nflat\n\n\nDisplay\n−$1,481\n\n\nPaid Search\n−$19,955\n\n\n\n\nRead with care. The reallocation assumes the simulated model reflects the real campaign environment, and most channel effects were not statistically significant, so these moves are hypotheses to test with incrementality experiments, not settled answers.\n\nBack to Marketing Analytics →"
+  },
+  {
+    "objectID": "traffic-audience.html",
+    "href": "traffic-audience.html",
+    "title": "Traffic Analytics: Audience & Pages",
+    "section": "",
+    "text": "Same 90-day window as the overview: Sep 17 to Dec 15, 2026."
+  },
+  {
+    "objectID": "traffic-audience.html#top-pages",
+    "href": "traffic-audience.html#top-pages",
+    "title": "Traffic Analytics: Audience & Pages",
+    "section": "Top pages",
+    "text": "Top pages\n\n\n\nPage views by page: home page 58, iovate-health-sciences 7, wellness-ranch-seo 6, econometrics project 2, legacy wellness-ranch-seo.html 1\n\n\n\n\n\nPage\nViews\nActive users\nAvg engagement (s)\n\n\n\n\n/\n58\n43\n28\n\n\n/projects/iovate-health-sciences\n7\n5\n17\n\n\n/projects/wellness-ranch-seo\n6\n5\n14\n\n\n/projects/econometrics-marketing-analysis\n2\n2\n126\n\n\n/projects/wellness-ranch-seo.html\n1\n1\n8\n\n\n\nFindings\n\nThe homepage takes 78% of views (58 of 74), and 43 of 45 users saw it. People find the site, but few go deeper: there are about 1.6 views per active user.\nVisitors who open a project read it carefully. The econometrics project page had only 2 views but the longest engagement of any page, about 2 minutes 6 seconds. Depth matters more than volume here.\nOne legacy URL (/projects/wellness-ranch-seo.html) still receives traffic. Two URLs for the same project split the data and can dilute SEO, so the fix is a redirect to the canonical page."
+  },
+  {
+    "objectID": "traffic-audience.html#where-visitors-are",
+    "href": "traffic-audience.html#where-visitors-are",
+    "title": "Traffic Analytics: Audience & Pages",
+    "section": "Where visitors are",
+    "text": "Where visitors are\n\n\n\nActive users by country: United States 26, (not set) 6, Germany 3, Singapore 3, Iran 2, others 1 each\n\n\n\nThe United States is 58% of users (26 of 45) and accounts for 22 of the 24 engaged sessions, which matches a US job search.\nMost visitors outside the US did not engage. Germany, Singapore, China, Hong Kong, France and Indonesia produced no engaged sessions. With such small counts I would not read this as geographic interest. It may include automated or crawler traffic, but I cannot confirm that from GA4 alone.\nSix users have an unknown country ((not set)) and zero engaged sessions, which is another sign that part of the traffic is not human."
+  },
+  {
+    "objectID": "traffic-audience.html#browsers",
+    "href": "traffic-audience.html#browsers",
+    "title": "Traffic Analytics: Audience & Pages",
+    "section": "Browsers",
+    "text": "Browsers\n\n\n\nBrowser\nActive users\nNew users\nEngaged sessions\nEngagement %\n\n\n\n\nChrome\n30\n28\n12\n36.36\n\n\nSafari\n11\n10\n9\n52.94\n\n\nAndroid Webview\n1\n1\n1\n100.0\n\n\nEdge\n1\n1\n1\n100.0\n\n\nOpera\n1\n1\n0\n0.0\n\n\nSamsung Internet\n1\n1\n1\n50.0\n\n\n\nChrome (30 users) and Safari (11 users) cover 91% of visitors, so those are the two browsers I test the site on first. Safari visitors engaged more (52.9%) than Chrome visitors (36.4%).\nBack to the overview or the methodology & codebook →"
+  },
+  {
+    "objectID": "digital-marketing.html",
+    "href": "digital-marketing.html",
+    "title": "Digital Marketing",
+    "section": "",
+    "text": "My analytics work sits on top of hands-on digital marketing. This page shows how I work and two projects behind it."
+  },
+  {
+    "objectID": "digital-marketing.html#approach",
+    "href": "digital-marketing.html#approach",
+    "title": "Digital Marketing",
+    "section": "How I approach performance marketing",
+    "text": "How I approach performance marketing\n\nMeasure before you spend. A campaign that launches with broken tracking produces numbers nobody can trust. I validate pixels, events and conversions before budget goes live.\nTie every test to a decision. I write down the decision a test should inform (scale, pause, change creative) before it starts, so the result is actionable.\nOptimize the cost of a lead, not the click. At Sandersbrian I reduced cost per lead by 25% through structured paid media optimization, by working on audience, creative and landing-page performance together instead of chasing cheap clicks.\nDocument the work. Naming conventions, QA checklists and handoff notes mean someone else can pick up the account the next day."
+  },
+  {
+    "objectID": "digital-marketing.html#iovate-health-sciences",
+    "href": "digital-marketing.html#iovate-health-sciences",
+    "title": "Digital Marketing",
+    "section": "Agency campaigns: Iovate Health Sciences",
+    "text": "Agency campaigns: Iovate Health Sciences\nI supported digital campaign execution for consumer nutrition brands under Iovate Health Sciences (MuscleTech, Six Star Pro Nutrition and Hydroxycut). My part of the work covered creative asset development, copy review, deck building, legal review coordination and cross-functional communication.\nTools: Google Slides, creative briefs, copywriting, legal review workflows, campaign operations.\nOpen the Iovate summary deck →\nWhy the process matters: in categories like supplements every claim needs review, so a clear brief, version control and a tracked approval path keep campaigns on time."
+  },
+  {
+    "objectID": "digital-marketing.html#wellness-ranch-seo",
+    "href": "digital-marketing.html#wellness-ranch-seo",
+    "title": "Digital Marketing",
+    "section": "Wellness Ranch SEO project",
+    "text": "Wellness Ranch SEO project\nA seven-task on-page and technical SEO project for Wellness Ranch Equine Assisted Therapy, a nonprofit, completed with a team. I led the research framing and methodology and wrote the schema markup plan.\n\nTechnical audit: 87% site health with no critical errors, but 42 warnings and a mobile PageSpeed score of 65 against 92 on desktop.\nContent: the homepage had 169 words against a competitor average of 920.\nKeywords and linking: 92 keywords mapped to pages by intent, plus an internal linking plan.\nImages, schema and CTAs: 25 of 97 images missing alt text, a JSON-LD plan for the Wix site, and buried calls to action on 8+ pages.\n\nTools: SEMrush, Screaming Frog, Google PageSpeed Insights, Rich Results Test, Wix.\nOpen the SEO project deck →"
+  },
+  {
+    "objectID": "digital-marketing.html#experience",
+    "href": "digital-marketing.html#experience",
+    "title": "Digital Marketing",
+    "section": "Experience that backs this up",
+    "text": "Experience that backs this up\n\n\n\n2025 – present · Pasadena, CA\n\n\nMarketing Intern, Performance & Strategy: Dominant Creative\nSupporting social content, email marketing and campaign reporting; building templates in Canva and compiling engagement reports to inform content strategy.\n\n\n\n\n2023 – 2025 · San Dimas, CA\n\n\nPerformance Marketing & Growth Lead: Sandersbrian\nRan multi-channel campaigns across paid social, email and landing pages, and reduced cost per lead by 25%."
+  },
+  {
+    "objectID": "index.html#career-objective",
+    "href": "index.html#career-objective",
+    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
+    "section": "Career objective",
+    "text": "Career objective\nTo join a marketing team as a Marketing Analyst (or in a similar marketing data and analytics role) where I can own measurement end to end: tracking QA, data modeling in SQL, dashboards, and the recommendations that follow. I am completing my M.S. in Digital Marketing at Cal Poly Pomona (expected 2027) and I work as a Marketing Analytics Specialist at the university’s Center for Customer Insights and Digital Marketing (CCIDM)."
+  },
+  {
+    "objectID": "index.html#highlights",
+    "href": "index.html#highlights",
+    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
+    "section": "Highlights",
+    "text": "Highlights\n\n\n\n25%\n\n\ncost-per-lead reduction through structured paid media optimization (Sandersbrian)\n\n\n\n\n360K\n\n\nGA4 sessions modeled into a reusable BigQuery analytics mart, validated to the raw event\n\n\n\n\n3+ yrs\n\n\nin paid media, social, email and campaign analytics\n\n\n\n\n10+\n\n\nindustry certifications, including GA4, Google Ads and Campaign Manager 360"
+  },
+  {
+    "objectID": "index.html#featured-work",
+    "href": "index.html#featured-work",
+    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
+    "section": "Featured work",
+    "text": "Featured work\n\n\n\nMarketing Analytics\n\n\nGA4 Analytics Mart in BigQuery\nDesigned a session-grain mart and a daily KPI view from the GA4 sample e-commerce export, then validated both against the raw events. Includes a data dictionary and a reusable path to Looker Studio.\nRead the case study →\n\n\n\n\nMarketing Science\n\n\nMedia Mix Modeling in R\nA regression-based media mix model to estimate channel contribution and guide budget allocation, written up as a reproducible Quarto report.\nSee the approach →\n\n\n\n\nDigital Marketing\n\n\nWellness Ranch SEO\nAn SEO audit, keyword strategy, schema markup and technical optimization framework for an equine-assisted therapy client.\nSee the project →"
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
+    "section": "Skills",
+    "text": "Skills\n\nGoogle Analytics 4BigQuerySQLLooker StudioTableauR & QuartoRegression & Media Mix ModelingMeta AdsGoogle AdsCampaign Manager 360SEO (Semrush, Search Console)Tracking & Pixel QAEmail Marketing (HubSpot)Excel & Google SheetsSocial Media Strategy"
+  },
+  {
+    "objectID": "index.html#education-credentials",
+    "href": "index.html#education-credentials",
+    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
+    "section": "Education & credentials",
+    "text": "Education & credentials\n\nM.S., Digital Marketing, California State Polytechnic University, Pomona (expected 2027)\nB.S., Business Administration, Marketing Management, California State Polytechnic University, Pomona\nCertifications: Google Analytics 4, Google Ads, Campaign Manager 360, HubSpot (Reporting, Inbound), Hootsuite, Semrush, The Trade Desk Edge, Excel PivotTables\nRecent coursework: DataCamp SQL (Introduction to SQL, Introduction to BigQuery, Intermediate SQL) and LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio"
+  },
+  {
+    "objectID": "index.html#contact",
+    "href": "index.html#contact",
+    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
+    "section": "Contact",
+    "text": "Contact\nI am open to Marketing Analyst and Marketing Data & Analytics roles in the Los Angeles area and remote.\n\nEmail me mickyas.com GitHub"
+  },
+  {
     "objectID": "deck-wellness-ranch.html#the-project",
     "href": "deck-wellness-ranch.html#the-project",
     "title": "Wellness Ranch Equine Assisted Therapy: SEO Project",
@@ -89,446 +453,5 @@
     "title": "Wellness Ranch Equine Assisted Therapy: SEO Project",
     "section": "Takeaways",
     "text": "Takeaways\n\nA solid base: 87% site health and no critical errors\nMobile speed and thin content are the top fixes\nLong-tail and local keywords are the biggest opportunity\nSchema, alt text and internal links compound over time\nBetter CTA placement can lift bookings, donations and engagement\n\nBack to Digital Marketing"
-  },
-  {
-    "objectID": "index.html#career-objective",
-    "href": "index.html#career-objective",
-    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
-    "section": "Career objective",
-    "text": "Career objective\nTo join a marketing team as a Marketing Analyst (or in a similar marketing data and analytics role) where I can own measurement end to end: tracking QA, data modeling in SQL, dashboards, and the recommendations that follow. I am completing my M.S. in Digital Marketing at Cal Poly Pomona (expected 2026) and I work as a Marketing Analytics Specialist at the university’s Center for Customer Insights and Digital Marketing (CCIDM)."
-  },
-  {
-    "objectID": "index.html#highlights",
-    "href": "index.html#highlights",
-    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
-    "section": "Highlights",
-    "text": "Highlights\n\n\n\n25%\n\n\ncost-per-lead reduction through structured paid media optimization (Sandersbrian)\n\n\n\n\n360K\n\n\nGA4 sessions modeled into a reusable BigQuery analytics mart, validated to the raw event\n\n\n\n\n3+ yrs\n\n\nin paid media, social, email and campaign analytics\n\n\n\n\n10+\n\n\nindustry certifications, including GA4, Google Ads and Campaign Manager 360"
-  },
-  {
-    "objectID": "index.html#featured-work",
-    "href": "index.html#featured-work",
-    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
-    "section": "Featured work",
-    "text": "Featured work\n\n\n\nMarketing Analytics\n\n\nGA4 Analytics Mart in BigQuery\nDesigned a session-grain mart and a daily KPI view from the GA4 sample e-commerce export, then validated both against the raw events. Includes a data dictionary and a reusable path to Looker Studio.\nRead the case study →\n\n\n\n\nMarketing Science\n\n\nMedia Mix Modeling in R\nA regression-based media mix model to estimate channel contribution and guide budget allocation, written up as a reproducible Quarto report.\nSee the approach →\n\n\n\n\nDigital Marketing\n\n\nWellness Ranch SEO\nAn SEO audit, keyword strategy, schema markup and technical optimization framework for an equine-assisted therapy client.\nSee the project →\n\n\n\n\nPresentation\n\n\nCase Study Deck\nA short RevealJS deck that walks through the analytics mart from problem to validated result.\nOpen the deck →"
-  },
-  {
-    "objectID": "index.html#skills",
-    "href": "index.html#skills",
-    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
-    "section": "Skills",
-    "text": "Skills\n\nGoogle Analytics 4BigQuerySQLLooker StudioTableauR & QuartoRegression & Media Mix ModelingMeta AdsGoogle AdsCampaign Manager 360SEO (Semrush, Search Console)Tracking & Pixel QAEmail Marketing (HubSpot)Excel & Google SheetsSocial Media Strategy"
-  },
-  {
-    "objectID": "index.html#education-credentials",
-    "href": "index.html#education-credentials",
-    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
-    "section": "Education & credentials",
-    "text": "Education & credentials\n\nM.S., Digital Marketing, California State Polytechnic University, Pomona (expected 2026)\nB.S., Business Administration, Marketing Management, California State Polytechnic University, Pomona\nCertifications: Google Analytics 4, Google Ads, Campaign Manager 360, HubSpot (Reporting, Inbound), Hootsuite, Semrush, The Trade Desk Edge, Excel PivotTables\nRecent coursework: DataCamp SQL (Introduction to SQL, Introduction to BigQuery, Intermediate SQL) and LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio"
-  },
-  {
-    "objectID": "index.html#contact",
-    "href": "index.html#contact",
-    "title": "Mickyas Shawel | Marketing Data & Analytics Portfolio",
-    "section": "Contact",
-    "text": "Contact\nI am open to Marketing Analyst and Marketing Data & Analytics roles in the Los Angeles area and remote.\n\nEmail me mickyas.com GitHub"
-  },
-  {
-    "objectID": "digital-marketing.html",
-    "href": "digital-marketing.html",
-    "title": "Digital Marketing",
-    "section": "",
-    "text": "My analytics work sits on top of hands-on digital marketing. This page shows how I work and two projects behind it."
-  },
-  {
-    "objectID": "digital-marketing.html#approach",
-    "href": "digital-marketing.html#approach",
-    "title": "Digital Marketing",
-    "section": "How I approach performance marketing",
-    "text": "How I approach performance marketing\n\nMeasure before you spend. A campaign that launches with broken tracking produces numbers nobody can trust. I validate pixels, events and conversions before budget goes live.\nTie every test to a decision. I write down the decision a test should inform (scale, pause, change creative) before it starts, so the result is actionable.\nOptimize the cost of a lead, not the click. At Sandersbrian I reduced cost per lead by 25% through structured paid media optimization, by working on audience, creative and landing-page performance together instead of chasing cheap clicks.\nDocument the work. Naming conventions, QA checklists and handoff notes mean someone else can pick up the account the next day."
-  },
-  {
-    "objectID": "digital-marketing.html#iovate-health-sciences",
-    "href": "digital-marketing.html#iovate-health-sciences",
-    "title": "Digital Marketing",
-    "section": "Agency campaigns: Iovate Health Sciences",
-    "text": "Agency campaigns: Iovate Health Sciences\nI supported digital campaign execution for consumer nutrition brands under Iovate Health Sciences (MuscleTech, Six Star Pro Nutrition and Hydroxycut). My part of the work covered creative asset development, copy review, deck building, legal review coordination and cross-functional communication.\nTools: Google Slides, creative briefs, copywriting, legal review workflows, campaign operations.\nOpen the Iovate summary deck →\nWhy the process matters: in categories like supplements every claim needs review, so a clear brief, version control and a tracked approval path keep campaigns on time."
-  },
-  {
-    "objectID": "digital-marketing.html#wellness-ranch-seo",
-    "href": "digital-marketing.html#wellness-ranch-seo",
-    "title": "Digital Marketing",
-    "section": "Wellness Ranch SEO project",
-    "text": "Wellness Ranch SEO project\nA seven-task on-page and technical SEO project for Wellness Ranch Equine Assisted Therapy, a nonprofit, completed with a team. I led the research framing and methodology and wrote the schema markup plan.\n\nTechnical audit: 87% site health with no critical errors, but 42 warnings and a mobile PageSpeed score of 65 against 92 on desktop.\nContent: the homepage had 169 words against a competitor average of 920.\nKeywords and linking: 92 keywords mapped to pages by intent, plus an internal linking plan.\nImages, schema and CTAs: 25 of 97 images missing alt text, a JSON-LD plan for the Wix site, and buried calls to action on 8+ pages.\n\nTools: SEMrush, Screaming Frog, Google PageSpeed Insights, Rich Results Test, Wix.\nOpen the SEO project deck →"
-  },
-  {
-    "objectID": "digital-marketing.html#experience",
-    "href": "digital-marketing.html#experience",
-    "title": "Digital Marketing",
-    "section": "Experience that backs this up",
-    "text": "Experience that backs this up\n\n\n\n2025 – present · Pasadena, CA\n\n\nMarketing Intern, Performance & Strategy: Dominant Creative\nSupporting social content, email marketing and campaign reporting; building templates in Canva and compiling engagement reports to inform content strategy.\n\n\n\n\n2023 – 2025 · San Dimas, CA\n\n\nPerformance Marketing & Growth Lead: Sandersbrian\nRan multi-channel campaigns across paid social, email and landing pages, and reduced cost per lead by 25%."
-  },
-  {
-    "objectID": "traffic-audience.html",
-    "href": "traffic-audience.html",
-    "title": "Traffic Analytics: Audience & Pages",
-    "section": "",
-    "text": "Same 90-day window as the overview: Sep 17 to Dec 15, 2026."
-  },
-  {
-    "objectID": "traffic-audience.html#top-pages",
-    "href": "traffic-audience.html#top-pages",
-    "title": "Traffic Analytics: Audience & Pages",
-    "section": "Top pages",
-    "text": "Top pages\n\n\n\nPage views by page: home page 58, iovate-health-sciences 7, wellness-ranch-seo 6, econometrics project 2, legacy wellness-ranch-seo.html 1\n\n\n\n\n\nPage\nViews\nActive users\nAvg engagement (s)\n\n\n\n\n/\n58\n43\n28\n\n\n/projects/iovate-health-sciences\n7\n5\n17\n\n\n/projects/wellness-ranch-seo\n6\n5\n14\n\n\n/projects/econometrics-marketing-analysis\n2\n2\n126\n\n\n/projects/wellness-ranch-seo.html\n1\n1\n8\n\n\n\nFindings\n\nThe homepage takes 78% of views (58 of 74), and 43 of 45 users saw it. People find the site, but few go deeper: there are about 1.6 views per active user.\nVisitors who open a project read it carefully. The econometrics project page had only 2 views but the longest engagement of any page, about 2 minutes 6 seconds. Depth matters more than volume here.\nOne legacy URL (/projects/wellness-ranch-seo.html) still receives traffic. Two URLs for the same project split the data and can dilute SEO, so the fix is a redirect to the canonical page."
-  },
-  {
-    "objectID": "traffic-audience.html#where-visitors-are",
-    "href": "traffic-audience.html#where-visitors-are",
-    "title": "Traffic Analytics: Audience & Pages",
-    "section": "Where visitors are",
-    "text": "Where visitors are\n\n\n\nActive users by country: United States 26, (not set) 6, Germany 3, Singapore 3, Iran 2, others 1 each\n\n\n\nThe United States is 58% of users (26 of 45) and accounts for 22 of the 24 engaged sessions, which matches a US job search.\nMost visitors outside the US did not engage. Germany, Singapore, China, Hong Kong, France and Indonesia produced no engaged sessions. With such small counts I would not read this as geographic interest. It may include automated or crawler traffic, but I cannot confirm that from GA4 alone.\nSix users have an unknown country ((not set)) and zero engaged sessions, which is another sign that part of the traffic is not human."
-  },
-  {
-    "objectID": "traffic-audience.html#browsers",
-    "href": "traffic-audience.html#browsers",
-    "title": "Traffic Analytics: Audience & Pages",
-    "section": "Browsers",
-    "text": "Browsers\n\n\n\nBrowser\nActive users\nNew users\nEngaged sessions\nEngagement %\n\n\n\n\nChrome\n30\n28\n12\n36.36\n\n\nSafari\n11\n10\n9\n52.94\n\n\nAndroid Webview\n1\n1\n1\n100.0\n\n\nEdge\n1\n1\n1\n100.0\n\n\nOpera\n1\n1\n0\n0.0\n\n\nSamsung Internet\n1\n1\n1\n50.0\n\n\n\nChrome (30 users) and Safari (11 users) cover 91% of visitors, so those are the two browsers I test the site on first. Safari visitors engaged more (52.9%) than Chrome visitors (36.4%).\nBack to the overview or the methodology & codebook →"
-  },
-  {
-    "objectID": "deck-mmm.html",
-    "href": "deck-mmm.html",
-    "title": "Media Mix Modeling",
-    "section": "",
-    "text": "A regression-based media mix model (MMM) that estimates how six paid channels contribute to weekly revenue and recommends how to move budget between them. Tools: R, tidyverse, knitr, ggplot2, Quarto."
-  },
-  {
-    "objectID": "deck-mmm.html#approach",
-    "href": "deck-mmm.html#approach",
-    "title": "Media Mix Modeling",
-    "section": "Approach",
-    "text": "Approach\n\nAdstock (decay rate 0.5) so spend keeps working in the weeks after it runs.\nHill saturation (alpha 1.2, gamma 50,000) so each extra dollar returns less than the last.\nLinear regression of weekly revenue on the transformed channel variables plus controls: promotions, price index, competitor index and seasonality."
-  },
-  {
-    "objectID": "deck-mmm.html#data",
-    "href": "deck-mmm.html#data",
-    "title": "Media Mix Modeling",
-    "section": "Data",
-    "text": "Data\nSimulated weekly data for 52 weeks and six channels. Because the data is simulated, this project demonstrates the method; it does not describe a real company’s media performance.\n\n\n\nChannel\nAverage weekly spend\n\n\n\n\nPaid Search\n$66,518\n\n\nPaid Social\n$46,120\n\n\nVideo\n$38,961\n\n\nDisplay\n$30,064\n\n\nInfluencer\n$23,404\n\n\nEmail\n$9,296"
-  },
-  {
-    "objectID": "deck-mmm.html#results",
-    "href": "deck-mmm.html#results",
-    "title": "Media Mix Modeling",
-    "section": "Results",
-    "text": "Results\n\nFit: R² 0.933, adjusted R² 0.915, F-statistic 50.6.\nSignificant drivers: promotion, seasonality and the price index.\nChannel coefficients: most were not individually significant (Paid Search was closest, p = 0.076)."
-  },
-  {
-    "objectID": "deck-mmm.html#budget-recommendation-weekly",
-    "href": "deck-mmm.html#budget-recommendation-weekly",
-    "title": "Media Mix Modeling",
-    "section": "Budget recommendation (weekly)",
-    "text": "Budget recommendation (weekly)\n\n\n\nChannel\nChange\n\n\n\n\nVideo\n+$11,626\n\n\nInfluencer\n+$7,021\n\n\nEmail\n+$2,789\n\n\nPaid Social\nflat\n\n\nDisplay\n−$1,481\n\n\nPaid Search\n−$19,955\n\n\n\n\nRead with care. The reallocation assumes the simulated model reflects the real campaign environment, and most channel effects were not statistically significant, so these moves are hypotheses to test with incrementality experiments, not settled answers.\n\nBack to Marketing Analytics →"
-  },
-  {
-    "objectID": "marketing-analytics.html",
-    "href": "marketing-analytics.html",
-    "title": "Marketing Analytics",
-    "section": "",
-    "text": "This is the core of my portfolio: building the data layer, validating it, and turning it into answers a marketing team can act on."
-  },
-  {
-    "objectID": "marketing-analytics.html#ga4-analytics-mart-v1",
-    "href": "marketing-analytics.html#ga4-analytics-mart-v1",
-    "title": "Marketing Analytics",
-    "section": "GA4 Analytics Mart v1",
-    "text": "GA4 Analytics Mart v1\n\nOne line: I turned 4.3 million raw GA4 events into a session-level mart and a daily KPI view in BigQuery, then proved the totals match the raw export.\n\nThe problem. The GA4 export stores one row per event with most useful fields buried in a repeated event_params record. Every report needs the same UNNEST logic, and small differences produce numbers that do not match across a team.\nThe design. Two BigQuery views built on Google’s public GA4 sample e-commerce dataset (Nov 1, 2020 to Jan 31, 2021):\n\n\n\n\n\n\n\n\nView\nGrain (one row per…)\nPurpose\n\n\n\n\nmart_sessions\nSession (user_pseudo_id + ga_session_id)\nFlexible analysis by channel, landing page, device and country\n\n\nmart_daily_kpis\nDay × channel group × device\nFast, additive KPIs for Looker Studio with no UNNEST\n\n\n\nValidation. Every total was reconciled to the raw events:\n\n\n\nCheck\nRaw export\nMart\n\n\n\n\nEvents\n4,295,584\n4,295,584\n\n\nPage views\n1,350,428\n1,350,428\n\n\nPurchase events\n5,692\n5,692\n\n\nRevenue (USD)\n362,165.0\n362,165.0\n\n\nDays covered\n92\n92\n\n\n\nA bug the validation caught. My first transaction count was 5,258 against 4,451 distinct IDs in the raw data. The cause: 883 purchase events carried the literal transaction ID (not set) and 23 were NULL. I excluded those from transactions, added a separate purchase_events field, and re-ran the checks. The mart now shows 4,466 transactions against 4,451 distinct IDs in the raw data, a +0.34% difference that I documented as a known limitation.\nWhat the data shows. Of 360,129 sessions, 21.4% viewed an item, 4.2% added to cart, 3.1% began checkout and 1.35% purchased. About 41% of purchasing sessions had no add_to_cart event in the same session, so the funnel should be read as step reach, not step-to-step conversion.\n\n\n\nShare of sessions reaching each funnel step: 100% sessions, 21.39% view_item, 4.22% add_to_cart, 3.08% begin_checkout, 1.35% purchase\n\n\nCaveats I documented: traffic source in the sample export is user-level first touch, not session-level; revenue sums raw purchase events, so repeated events for one transaction can inflate it compared with GA4’s interface; and users is not additive across rows.\nOpen the deck for this project → Full Milestone 5 report →"
-  },
-  {
-    "objectID": "marketing-analytics.html#advanced-bigquery",
-    "href": "marketing-analytics.html#advanced-bigquery",
-    "title": "Marketing Analytics",
-    "section": "Advanced BigQuery for GA4",
-    "text": "Advanced BigQuery for GA4\nAlongside the mart, I worked through intermediate and advanced BigQuery patterns on the same dataset and documented each query with its output:\n\nCTEs to structure logic (total vs. new users)\nUNNEST two ways: scalar extraction from event_params, and flattening items, where the grain changes from event to item row\nARRAY_AGG / STRING_AGG to build session-level cart summaries\nLEFT JOIN of daily users to daily purchases for a conversion rate, with NULLIF to protect against division by zero\nWindow functions with QUALIFY for top-N events per day and a rolling 7-day average of purchases\nAPPROX_COUNT_DISTINCT for cost-efficient distinct counts\n\nRead the Lecture 2 report →"
-  },
-  {
-    "objectID": "marketing-analytics.html#media-mix-modeling",
-    "href": "marketing-analytics.html#media-mix-modeling",
-    "title": "Marketing Analytics",
-    "section": "Media Mix Modeling",
-    "text": "Media Mix Modeling\nI developed a media mix model using regression analysis in R to evaluate channel effectiveness, estimate each channel’s revenue contribution and inform budget allocation. The accompanying coursework analysis covered the ideas that make MMM more than a regression: diminishing returns, adstock (carry-over effects), channel interaction effects and incrementality.\nTools: R, RStudio, Quarto, regression analysis, budget optimization, data visualization.\n\nData: simulated weekly data for 52 weeks across six channels (Paid Search, Paid Social, Display, Video, Influencer, Email), with promotion, price, competitor and seasonality controls.\nMethod: adstock transformation (decay 0.5) and Hill saturation for diminishing returns, then a linear regression of revenue on the transformed channels and controls.\nFit: R² 0.933, adjusted R² 0.915. Promotion, seasonality and price were significant; most individual channel coefficients were not, so the budget recommendations are tentative.\n\nOpen the MMM write-up →"
-  },
-  {
-    "objectID": "marketing-analytics.html#attribution-dashboard",
-    "href": "marketing-analytics.html#attribution-dashboard",
-    "title": "Marketing Analytics",
-    "section": "Marketing attribution dashboard",
-    "text": "Marketing attribution dashboard\nAn interactive KPI and attribution dashboard in Tableau (with GA4, Looker Studio and Google Sheets as supporting tools). The Meridian CloudOps workbook, built on a fictional B2B SaaS dataset, includes 14 worksheets, 2 parameters, 12 calculated fields, a dashboard with filter actions and a five-point Tableau Story.\nSee the story and download the workbook →"
-  },
-  {
-    "objectID": "marketing-analytics.html#econometrics",
-    "href": "marketing-analytics.html#econometrics",
-    "title": "Marketing Analytics",
-    "section": "Regression analysis of campaign performance",
-    "text": "Regression analysis of campaign performance\nFor a graduate econometrics course (IBM 6510), our team asked: what drives conversion rates in digital marketing campaigns? We used OLS regression in R on a Kaggle campaign-performance dataset (200,000 campaigns) and delivered a Quarto report and a RevealJS presentation. The course work also covered omitted variable bias, heteroskedasticity, interaction terms and threats to internal validity, the issues that decide whether a marketing regression can be trusted.\nView the RevealJS deck →"
-  },
-  {
-    "objectID": "marketing-analytics.html#learning",
-    "href": "marketing-analytics.html#learning",
-    "title": "Marketing Analytics",
-    "section": "Learning & certifications",
-    "text": "Learning & certifications\n\nDataCamp: Introduction to SQLDataCamp: Introduction to BigQueryDataCamp: Intermediate SQLLinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker StudioGoogle Analytics 4Campaign Manager 360HubSpot ReportingExcel PivotTables (Maven Analytics)"
-  },
-  {
-    "objectID": "deck-iovate.html#the-engagement",
-    "href": "deck-iovate.html#the-engagement",
-    "title": "Iovate Health Sciences: Q1 Creative Overview",
-    "section": "The engagement",
-    "text": "The engagement\nA Q1 creative program for three consumer nutrition brands under Iovate Health Sciences, delivered through Dominant Creative:\n\nMuscleTech\nSix Star\nHydroxycut\n\nSummary of scope and process. Client creative and copy are not shown."
-  },
-  {
-    "objectID": "deck-iovate.html#two-phases",
-    "href": "deck-iovate.html#two-phases",
-    "title": "Iovate Health Sciences: Q1 Creative Overview",
-    "section": "Two phases",
-    "text": "Two phases\n\n\n\nPhase 1\n\n\nJanuary launch release (awareness)\n\n\n\n\nPhase 2\n\n\nFeb/March refresh shifting to visible payoff\n\n\n\n\n\nPhase 1 had no shoot or post-production budget; the talent and product asset library was insufficient, so the team combined stock and client assets with heavy retouching and color work\nPhase 2 messaging: discipline plus clean science leads to progress, confidence and momentum"
-  },
-  {
-    "objectID": "deck-iovate.html#scoped-deliverables-per-brand",
-    "href": "deck-iovate.html#scoped-deliverables-per-brand",
-    "title": "Iovate Health Sciences: Q1 Creative Overview",
-    "section": "Scoped deliverables (per brand)",
-    "text": "Scoped deliverables (per brand)\n\n\n\n\n\n\n\nChannel\nScope\n\n\n\n\nOnline video\nAwareness, consideration and conversion spots in YouTube and Meta sizes; about 6 unique spots (20 to 23 assets) at launch, 3 (10 assets) in the refresh\n\n\nRetail media\n:15 CTV (Walmart) and :15 website-CTA video\n\n\nPaid and organic social\nCarousel and static ads in multiple sizes; 51 assets at launch, 33 in the refresh\n\n\nDisplay\nIAB banners in 4 sizes\n\n\nLanding page\nConcepts and recommendations; client built in-house\n\n\nEmail\nProduced by the client in-house\n\n\nEarned media idea\nConcept presented; execution pending budget"
-  },
-  {
-    "objectID": "deck-iovate.html#funnel-based-asset-structure",
-    "href": "deck-iovate.html#funnel-based-asset-structure",
-    "title": "Iovate Health Sciences: Q1 Creative Overview",
-    "section": "Funnel-based asset structure",
-    "text": "Funnel-based asset structure\nEvery channel’s creative was organized by funnel stage, with a distinct message and call to action at each:\n\nTop of funnel: brand and credibility\nMiddle of funnel: science and proof\nBottom of funnel: direct call to try the product\n\nAssets were built in 1x1 and 4x5 for social, with carousels mapped to the same three stages."
-  },
-  {
-    "objectID": "deck-iovate.html#compliance",
-    "href": "deck-iovate.html#compliance",
-    "title": "Iovate Health Sciences: Q1 Creative Overview",
-    "section": "Compliance",
-    "text": "Compliance\nSupplement advertising needs legal review on every claim. Assets carried required disclaimers, so briefs, version control and a tracked approval path kept the schedule on track."
-  },
-  {
-    "objectID": "deck-iovate.html#takeaways",
-    "href": "deck-iovate.html#takeaways",
-    "title": "Iovate Health Sciences: Q1 Creative Overview",
-    "section": "Takeaways",
-    "text": "Takeaways\n\nScope clarity per channel and per phase prevents rework\nA funnel-stage structure makes testing and reporting straightforward\nConstrained asset libraries can still ship with disciplined post-production"
-  },
-  {
-    "objectID": "resume.html",
-    "href": "resume.html",
-    "title": "Resume",
-    "section": "",
-    "text": "Mickyas Shawel · Los Angeles, CA · mjshawell@gmail.com · mickyas.com · GitHub"
-  },
-  {
-    "objectID": "resume.html#summary",
-    "href": "resume.html#summary",
-    "title": "Resume",
-    "section": "Summary",
-    "text": "Summary\nMarketing data and analytics professional with 3+ years of experience across paid media, social content, email marketing and campaign analytics. Builds reusable analytics layers in BigQuery, validates tracking in GA4, and reports in Looker Studio and Tableau. Reduced cost per lead by 25% through structured paid media optimization. Completing an M.S. in Digital Marketing at Cal Poly Pomona (expected 2026)."
-  },
-  {
-    "objectID": "resume.html#experience",
-    "href": "resume.html#experience",
-    "title": "Resume",
-    "section": "Experience",
-    "text": "Experience\n\n\n\nCal Poly Pomona · Pomona, CA\n\n\nMarketing Analytics Specialist, Center for Customer Insights and Digital Marketing (CCIDM)\nMarketing analytics support for the center.\n\n\n\n\n2025 – Present · Pasadena, CA\n\n\nMarketing Intern, Performance & Strategy: Dominant Creative\n\nSupport social media content development: researching trends, drafting copy and building visual templates in Canva aligned with client brand guidelines\nAssist with content across Facebook, Instagram and other platforms and compile engagement reports that inform content strategy\nContribute to email marketing, including newsletter content and campaign scheduling\nRun keyword and audience research for paid and organic strategy\n\n\n\n\n\n2023 – 2025 · San Dimas, CA\n\n\nPerformance Marketing & Growth Lead: Sandersbrian\n\nDeveloped and ran multi-channel campaigns across paid social, email and landing pages with consistent brand voice\nCreated and edited short-form video content for social media\nBuilt and maintained a content calendar aligned with campaign goals and launches\nWrote email copy, built templates and supported automation workflows\nMonitored CTR, open rate, reach and engagement; recommended data-driven optimizations\nReduced cost per lead by 25% through structured paid media optimization\n\n\n\n\n\nConsulting\n\n\nWellness Ranch Therapy (Wellness Ranch Equine Assisted Therapy)\nSEO audit, keyword strategy, structured data and a technical optimization framework; digital growth strategy including audience segmentation, content flow design and analytics tracking.\n\n\n\n\nStartup\n\n\nCo-Founder & Chief Marketing Officer: TrynaGo\nSocial plans discovery app; marketing and launch strategy, plus a conceptual recommendation and event discovery architecture (SQL, R, React, Figma)."
-  },
-  {
-    "objectID": "resume.html#education",
-    "href": "resume.html#education",
-    "title": "Resume",
-    "section": "Education",
-    "text": "Education\n\nM.S., Digital Marketing, California State Polytechnic University, Pomona. Expected 2026\nB.S., Business Administration, Marketing Management, California State Polytechnic University, Pomona"
-  },
-  {
-    "objectID": "resume.html#certifications",
-    "href": "resume.html#certifications",
-    "title": "Resume",
-    "section": "Certifications",
-    "text": "Certifications\nGoogle Analytics 4 · Google Ads · Campaign Manager 360 · HubSpot (Reporting, Inbound) · Hootsuite · Semrush · The Trade Desk Edge · Excel PivotTables (Maven Analytics) · DataCamp SQL (Introduction to SQL, Introduction to BigQuery, Intermediate SQL) · LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio"
-  },
-  {
-    "objectID": "resume.html#technical-skills",
-    "href": "resume.html#technical-skills",
-    "title": "Resume",
-    "section": "Technical skills",
-    "text": "Technical skills\n\n\n\n\n\n\n\nArea\nTools\n\n\n\n\nAnalytics & data\nGA4, BigQuery, SQL, Looker Studio, Tableau, R, Quarto, Excel, Google Sheets\n\n\nModeling\nRegression (OLS), media mix modeling, attribution concepts\n\n\nPaid & social\nMeta Ads, Google Ads, Campaign Manager 360, Hootsuite, Canva\n\n\nSEO & email\nSemrush, Google Search Console, schema markup, HubSpot\n\n\nTracking & QA\nMeta Pixel, GA4 event validation, UTM governance"
-  },
-  {
-    "objectID": "dashboard-tableau.html",
-    "href": "dashboard-tableau.html",
-    "title": "Tableau Attribution Dashboard: Meridian CloudOps",
-    "section": "",
-    "text": "An interactive KPI and attribution dashboard built in Tableau on a fictional B2B SaaS dataset (Meridian CloudOps). GA4, Looker Studio and Google Sheets supported the work.\nOpen the workbook in Tableau Desktop or Tableau Reader. A Tableau Public link can be added here once the workbook is published."
-  },
-  {
-    "objectID": "dashboard-tableau.html#what-is-in-the-workbook",
-    "href": "dashboard-tableau.html#what-is-in-the-workbook",
-    "title": "Tableau Attribution Dashboard: Meridian CloudOps",
-    "section": "What is in the workbook",
-    "text": "What is in the workbook\n\n14 worksheets: Monthly Pipeline, Pipeline Overview, Pipeline Velocity, Win Rate by Channel, Volume vs. Win Rate, CAC Efficiency by Channel, Cohort Win Rate Heatmap, Industry × Region Heatmap, ARR Distribution by Tier, ARR vs. Cycle Time, Discount vs. Renewal, Account Manager Performance, Risk Segmentation and Metric Explorer\n2 parameters (a metric selector and an ARR threshold) and 12 calculated fields, including CAC efficiency, win rate and pipeline velocity\nOne dashboard with filter actions (click a channel to filter the other views)\nA five-point Tableau Story"
-  },
-  {
-    "objectID": "dashboard-tableau.html#the-story-point-by-point",
-    "href": "dashboard-tableau.html#the-story-point-by-point",
-    "title": "Tableau Attribution Dashboard: Meridian CloudOps",
-    "section": "The story, point by point",
-    "text": "The story, point by point\n\nMeridian’s pipeline grew steadily, but win rates vary dramatically by channel.\nPaid Digital generates the most pipeline but converts at only 11.6%, about one-third the rate of Partner Referral.\nPartner Referral costs $0.04 per ARR dollar versus $0.12 for Outbound Sales, a 3x efficiency gap.\nA significant portion of ARR sits in At-Risk accounts that need immediate Customer Success intervention.\nAn interactive view to explore pipeline dynamics by channel, industry and deal size.\n\n\nWhy it matters for marketing. Volume is not efficiency. A channel that fills the pipeline can still be the most expensive way to win revenue, which is the core question of attribution and budget allocation.\n\nBack to Marketing Analytics →"
-  },
-  {
-    "objectID": "traffic-methodology.html",
-    "href": "traffic-methodology.html",
-    "title": "Traffic Analytics: Methodology & Codebook",
-    "section": "",
-    "text": "Item\nDetail\n\n\n\n\nTool\nGoogle Analytics 4 (GA4)\n\n\nProperty\nPortfolio property for mickyas.com\n\n\nDate range\nSep 17, 2026 to Dec 15, 2026 (last 90 days at the time of the pull)\n\n\nPulled on\nDec 16, 2026\n\n\nReports used\nTraffic acquisition (session primary channel group), Pages and screens (page path), Demographic details (country), Tech details (browser)\n\n\nSampling\nGA4 reported that each report used 100% of available data\n\n\nDate range filter\nNone beyond the 90-day range; All Users segment"
-  },
-  {
-    "objectID": "traffic-methodology.html#data-source",
-    "href": "traffic-methodology.html#data-source",
-    "title": "Traffic Analytics: Methodology & Codebook",
-    "section": "",
-    "text": "Item\nDetail\n\n\n\n\nTool\nGoogle Analytics 4 (GA4)\n\n\nProperty\nPortfolio property for mickyas.com\n\n\nDate range\nSep 17, 2026 to Dec 15, 2026 (last 90 days at the time of the pull)\n\n\nPulled on\nDec 16, 2026\n\n\nReports used\nTraffic acquisition (session primary channel group), Pages and screens (page path), Demographic details (country), Tech details (browser)\n\n\nSampling\nGA4 reported that each report used 100% of available data\n\n\nDate range filter\nNone beyond the 90-day range; All Users segment"
-  },
-  {
-    "objectID": "traffic-methodology.html#process",
-    "href": "traffic-methodology.html#process",
-    "title": "Traffic Analytics: Methodology & Codebook",
-    "section": "Process",
-    "text": "Process\n\nOpen each standard GA4 report with the date range set to the last 90 days.\nCopy the table values into the CSV files in the data/ folder of the repository, one file per report.\nRun python scripts/make_charts.py to rebuild the chart images and table snippets from those CSV files, then re-render the site with quarto render.\n\nTo refresh the numbers, repeat steps 1 and 2 with a new date range and re-render the site."
-  },
-  {
-    "objectID": "traffic-methodology.html#codebook",
-    "href": "traffic-methodology.html#codebook",
-    "title": "Traffic Analytics: Methodology & Codebook",
-    "section": "Codebook",
-    "text": "Codebook\n\n\n\n\n\n\n\n\nFile\nField\nDefinition\n\n\n\n\nchannels.csv\nchannel\nGA4 default channel group for the session’s primary source\n\n\n\nsessions\nNumber of sessions that began in the period\n\n\n\nengaged_sessions\nSessions lasting 10+ seconds, or with a key event, or with 2+ page views (GA4 definition)\n\n\n\nengagement_rate_pct\nengaged_sessions / sessions × 100\n\n\n\navg_engagement_sec\nAverage engagement time per session, in seconds\n\n\n\nevents_per_session\nEvents divided by sessions\n\n\n\nkey_events\nEvents marked as key events (conversions) in GA4\n\n\npages.csv\npage_path\nURL path of the page, without the domain\n\n\n\nviews\nNumber of times the page was viewed\n\n\n\nactive_users\nUsers with an engaged session who viewed the page\n\n\n\navg_engagement_sec\nAverage engagement time per active user, in seconds\n\n\ncountries.csv\ncountry\nCountry derived from IP address; (not set) means GA4 could not determine it\n\n\n\nactive_users\nUsers with an engaged session or a first visit during the period\n\n\n\nnew_users\nUsers whose first visit was in the period\n\n\n\nengaged_sessions\nAs above\n\n\nbrowsers.csv\nbrowser\nBrowser reported by the user agent\n\n\n\nother fields\nAs above\n\n\nsummary.csv\nmetric, value\nProperty-level totals for the same 90 days"
-  },
-  {
-    "objectID": "traffic-methodology.html#limitations",
-    "href": "traffic-methodology.html#limitations",
-    "title": "Traffic Analytics: Methodology & Codebook",
-    "section": "Limitations",
-    "text": "Limitations\n\nSmall sample. With 55 sessions, percentages move a lot when a single visit changes. Treat them as directional.\nPossible non-human traffic. GA4 filters known bots but not all automated traffic. Low-engagement sessions from unusual countries may be crawlers.\nChannel attribution may be imperfect. The Paid Search and Unassigned sessions (6 of 55) do not match any campaign I run, which points to link tagging or referrer issues.\nManual collection. Values were copied from the GA4 interface rather than pulled through the API, so the pull should be re-done and spot-checked before each update.\nConsent and privacy. No personal data is published. GA4 collects pseudonymous identifiers and approximate location."
-  },
-  {
-    "objectID": "traffic-methodology.html#optional-refreshing-the-data-with-the-ga4-data-api-in-r",
-    "href": "traffic-methodology.html#optional-refreshing-the-data-with-the-ga4-data-api-in-r",
-    "title": "Traffic Analytics: Methodology & Codebook",
-    "section": "Optional: refreshing the data with the GA4 Data API in R",
-    "text": "Optional: refreshing the data with the GA4 Data API in R\nThe chunk below is shown for reference and is not executed when this site renders. It needs a Google account with access to the property and the property ID.\nlibrary(googleAnalyticsR)\nga_auth()\nchannels &lt;- ga_data(\n  propertyId = \"YOUR_PROPERTY_ID\",\n  metrics    = c(\"sessions\", \"engagedSessions\", \"keyEvents\"),\n  dimensions = c(\"sessionDefaultChannelGroup\"),\n  date_range = c(\"2026-09-17\", \"2026-12-15\")\n)\nreadr::write_csv(channels, \"data/channels.csv\")"
-  },
-  {
-    "objectID": "deck-regression.html",
-    "href": "deck-regression.html",
-    "title": "Deck: What Drives Conversion Rates?",
-    "section": "",
-    "text": "IBM 6510 Econometrics · Team: Luis Berumen, Mickyas Shawel, Aldo Naranjo, Jake Evans · May 2026 · My role: model specification."
-  },
-  {
-    "objectID": "deck-regression.html#summary-of-the-project",
-    "href": "deck-regression.html#summary-of-the-project",
-    "title": "Deck: What Drives Conversion Rates?",
-    "section": "Summary of the project",
-    "text": "Summary of the project\n\n\n\n\n\n\n\nDependent variable\nConversion rate\n\n\nKey variables\nClicks, impressions, engagement score\n\n\nControls\nAcquisition cost, duration, campaign type, channel used\n\n\nData\nKaggle marketing campaign performance dataset, N = 200,000, cross-sectional, 8 of 16 variables used\n\n\nEstimation\nOLS with heteroskedasticity-robust (HC1) standard errors\n\n\nTools\nR, Quarto, RevealJS"
-  },
-  {
-    "objectID": "deck-regression.html#what-we-found",
-    "href": "deck-regression.html#what-we-found",
-    "title": "Deck: What Drives Conversion Rates?",
-    "section": "What we found",
-    "text": "What we found\n\nNo variable significantly explains conversion rate. All coefficients were near zero and adjusted R² was about 0.\nThe result held across robustness checks, such as dropping variables or restricting the sample.\nDiagnostics were clean: the Breusch-Pagan test showed homoscedasticity, all VIFs were about 1.0, and there were no outliers.\nThe Influencer dummy was marginally significant at 10%. We treated this as a likely large-sample artifact rather than a finding."
-  },
-  {
-    "objectID": "deck-regression.html#why-the-null-result-is-the-honest-result",
-    "href": "deck-regression.html#why-the-null-result-is-the-honest-result",
-    "title": "Deck: What Drives Conversion Rates?",
-    "section": "Why the null result is the honest result",
-    "text": "Why the null result is the honest result\nThe dataset is synthetic, and its variables appear to have been generated independently, so a well-specified model should return nothing. We said so explicitly in the deck and listed the threats to validity: omitted variable bias, functional form, measurement error in the engagement score, sample selection and simultaneous causality.\nThe practical recommendation: before optimizing campaign mix, invest in tracking that links ad exposure to individual-level conversions. The specification, cleaning pipeline and diagnostics are a reusable framework for real campaign data. Next steps we proposed were log transformations, interaction terms (for example engagement score × campaign type) and instrumental variables.\nBack to Marketing Analytics →"
-  },
-  {
-    "objectID": "case-study-deck.html#the-problem",
-    "href": "case-study-deck.html#the-problem",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "The problem",
-    "text": "The problem\n\nGA4 exports one row per event; the useful fields sit inside a repeated event_params record\nEvery report repeats the same UNNEST logic, and small differences give numbers that do not match\nMarketing teams need one agreed definition of a session, a transaction and a conversion\n\n\nGoal: a reusable layer where each metric is defined once and checked against the raw data\n\n\nThe risk is not slow queries. The risk is two analysts reporting two different revenue figures."
-  },
-  {
-    "objectID": "case-study-deck.html#the-data",
-    "href": "case-study-deck.html#the-data",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "The data",
-    "text": "The data\n\n\n\n4.3M\n\n\nevents\n\n\n\n\n360K\n\n\nsessions\n\n\n\n\n92\n\n\ndays (Nov 2020 to Jan 2021)\n\n\n\n\nGoogle Merchandise Store, public GA4 sample e-commerce export in BigQuery"
-  },
-  {
-    "objectID": "case-study-deck.html#design-decision-pick-the-grain-first",
-    "href": "case-study-deck.html#design-decision-pick-the-grain-first",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "Design decision: pick the grain first",
-    "text": "Design decision: pick the grain first\n\n\n\n\n\n\n\n\nView\nOne row per…\nUsed for\n\n\n\n\nmart_sessions\nsession (user_pseudo_id + ga_session_id)\nflexible analysis by channel, device, country\n\n\nmart_daily_kpis\nday × channel × device\nfast, additive dashboards in Looker Studio\n\n\n\n\nDashboards read the daily view. Questions that need detail go to the session view. No one repeats UNNEST."
-  },
-  {
-    "objectID": "case-study-deck.html#architecture",
-    "href": "case-study-deck.html#architecture",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "Architecture",
-    "text": "Architecture\n\n\n\nGA4 raw export\n\n\nevents_*, one row per event\n\n\n\n\nmart_sessions\n\n\none row per session\n\n\n\n\nmart_daily_kpis\n\n\nday × channel × device\n\n\n\n\nRaw → sessions → daily KPIs → Looker Studio. Totals are reconciled at every step."
-  },
-  {
-    "objectID": "case-study-deck.html#the-sql-idea",
-    "href": "case-study-deck.html#the-sql-idea",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "The SQL idea",
-    "text": "The SQL idea\n-- extract event params once, at the session layer\nSELECT\n  user_pseudo_id,\n  (SELECT value.int_value FROM UNNEST(event_params)\n    WHERE key = 'ga_session_id') AS ga_session_id,\n  COUNT(*) AS events,\n  COUNT(DISTINCT IF(event_name = 'purchase'\n        AND transaction_id IS NOT NULL\n        AND transaction_id &lt;&gt; '(not set)',\n        transaction_id, NULL)) AS transactions\nFROM `analytics.events_*`\nGROUP BY 1, 2\nThe IF(...) inside COUNT(DISTINCT) is the fix from the next slides."
-  },
-  {
-    "objectID": "case-study-deck.html#validation-does-the-mart-match-the-raw-data",
-    "href": "case-study-deck.html#validation-does-the-mart-match-the-raw-data",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "Validation: does the mart match the raw data?",
-    "text": "Validation: does the mart match the raw data?\n\n\n\nCheck\nRaw\nMart\n\n\n\n\nEvents\n4,295,584\n4,295,584\n\n\nPurchase events\n5,692\n5,692\n\n\nRevenue (USD)\n362,165\n362,165\n\n\nDays covered\n92\n92\n\n\n\n\nEvery total matches. Except one metric."
-  },
-  {
-    "objectID": "case-study-deck.html#the-catch-transactions",
-    "href": "case-study-deck.html#the-catch-transactions",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "The catch: transactions",
-    "text": "The catch: transactions\n\n\n\n5,258\n\n\nmy first count\n\n\n\n\n4,451\n\n\ndistinct IDs in raw\n\n\n\n\n906\n\n\npurchase events with no real ID\n\n\n\n\n\n883 events had the literal ID (not set) and 23 were NULL\nExcluding them gives 4,466 transactions, within 0.34% of raw\n\n\nThis is the point I most want to make. The mart looked right on events and revenue. Only the reconciliation on transactions exposed the problem."
-  },
-  {
-    "objectID": "case-study-deck.html#what-the-funnel-shows",
-    "href": "case-study-deck.html#what-the-funnel-shows",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "What the funnel shows",
-    "text": "What the funnel shows\n\n1.35% of sessions purchased. About 41% of purchasing sessions had no add_to_cart in the same session."
-  },
-  {
-    "objectID": "case-study-deck.html#limitations-i-documented",
-    "href": "case-study-deck.html#limitations-i-documented",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "Limitations I documented",
-    "text": "Limitations I documented\n\nTraffic source is user-level first touch, not session-level\nRevenue sums raw purchase events, so repeated events can inflate it vs. GA4’s interface\nusers is not additive across rows\nSample data, not my own site’s\n\nA mart earns trust when its caveats are written down next to its numbers."
-  },
-  {
-    "objectID": "case-study-deck.html#how-these-slides-are-styled",
-    "href": "case-study-deck.html#how-these-slides-are-styled",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "How these slides are styled",
-    "text": "How these slides are styled\nThis deck is a single Quarto file (case-study-deck.qmd).\n\nFormat: revealjs, with the dark theme plus my own slides.scss\nPalette: near-black #0b0c10 with a lime accent #c6f24e, matching the rest of the site\nType: Syne for headings, Inter for body text (Google Fonts)\nCharts: Observable Plot reading data/mart_funnel.csv, so the chart is code, not an image\nLayout: CSS grid cards for the flow diagram\nExtras: fragments, speaker notes, slide numbers, URL hash for deep links\n\n\nShow the YAML header and the slides.scss file here during the recording."
-  },
-  {
-    "objectID": "case-study-deck.html#section",
-    "href": "case-study-deck.html#section",
-    "title": "From 4.3M Raw Events to One Trusted Number",
-    "section": "",
-    "text": "Thank you"
   }
 ]

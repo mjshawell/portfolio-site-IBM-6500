@@ -38,7 +38,7 @@ This is the core of my portfolio: building the data layer, validating it, and tu
 
 **Caveats I documented:** traffic source in the sample export is user-level first touch, not session-level; revenue sums raw purchase events, so repeated events for one transaction can inflate it compared with GA4's interface; and `users` is not additive across rows.
 
-[Open the deck for this project &rarr;](case-study-deck.html){.btn-accent} [Full Milestone 5 report &rarr;](https://mjshawell.github.io/ibm-6500/Shawel-Mickyas-M05-Analytics-Mart.html){.btn-ghost}
+[Full Milestone 5 report &rarr;](https://mjshawell.github.io/ibm-6500/Shawel-Mickyas-M05-Analytics-Mart.html){.btn-accent}
 
 ## Advanced BigQuery for GA4 {#advanced-bigquery}
 

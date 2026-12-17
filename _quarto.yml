@@ -47,8 +47,6 @@ website:
         href: resume.qmd
       - text: "Decks & Dashboards"
         menu:
-          - text: "GA4 Analytics Mart (RevealJS)"
-            href: case-study-deck.qmd
           - text: "Wellness Ranch SEO (RevealJS)"
             href: deck-wellness-ranch.qmd
           - text: "Iovate Q1 Creative (RevealJS)"

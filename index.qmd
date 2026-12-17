@@ -85,15 +85,6 @@ An SEO audit, keyword strategy, schema markup and technical optimization framewo
 
 [See the project &rarr;](digital-marketing.html#wellness-ranch-seo)
 :::
-::: card2
-<div class="tag">Presentation</div>
-
-### Case Study Deck
-
-A short RevealJS deck that walks through the analytics mart from problem to validated result.
-
-[Open the deck &rarr;](case-study-deck.html)
-:::
 :::
 
 ## Skills
