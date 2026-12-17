@@ -32,7 +32,7 @@ page-layout: article
 
 ## Career objective
 
-To join a marketing team as a **Marketing Analyst** (or in a similar marketing data and analytics role) where I can own measurement end to end: tracking QA, data modeling in SQL, dashboards, and the recommendations that follow. I am completing my **M.S. in Digital Marketing at Cal Poly Pomona (expected 2026)** and I work as a Marketing Analytics Specialist at the university's Center for Customer Insights and Digital Marketing (CCIDM).
+To join a marketing team as a **Marketing Analyst** (or in a similar marketing data and analytics role) where I can own measurement end to end: tracking QA, data modeling in SQL, dashboards, and the recommendations that follow. I am completing my **M.S. in Digital Marketing at Cal Poly Pomona (expected 2027)** and I work as a Marketing Analytics Specialist at the university's Center for Customer Insights and Digital Marketing (CCIDM).
 
 ## Highlights
 
@@ -104,7 +104,7 @@ A short RevealJS deck that walks through the analytics mart from problem to vali
 
 ## Education & credentials
 
-- **M.S., Digital Marketing**, California State Polytechnic University, Pomona (expected 2026)
+- **M.S., Digital Marketing**, California State Polytechnic University, Pomona (expected 2027)
 - **B.S., Business Administration, Marketing Management**, California State Polytechnic University, Pomona
 - **Certifications:** Google Analytics 4, Google Ads, Campaign Manager 360, HubSpot (Reporting, Inbound), Hootsuite, Semrush, The Trade Desk Edge, Excel PivotTables
 - **Recent coursework:** DataCamp SQL (Introduction to SQL, Introduction to BigQuery, Intermediate SQL) and LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio
