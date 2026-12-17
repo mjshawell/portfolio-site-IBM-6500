@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mjshawell.github.io/portfolio-site-IBM-6500/sitemap.xml
