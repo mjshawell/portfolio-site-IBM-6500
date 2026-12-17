@@ -1,0 +1,55 @@
+---
+title: "Digital Marketing"
+description: "Digital marketing work by Mickyas Shawel: Iovate Health Sciences consumer nutrition campaigns and the Wellness Ranch Equine Assisted Therapy SEO project."
+---
+
+My analytics work sits on top of hands-on digital marketing. This page shows how I work and two projects behind it.
+
+## How I approach performance marketing {#approach}
+
+1. **Measure before you spend.** A campaign that launches with broken tracking produces numbers nobody can trust. I validate pixels, events and conversions before budget goes live.
+2. **Tie every test to a decision.** I write down the decision a test should inform (scale, pause, change creative) before it starts, so the result is actionable.
+3. **Optimize the cost of a lead, not the click.** At Sandersbrian I reduced cost per lead by **25%** through structured paid media optimization, by working on audience, creative and landing-page performance together instead of chasing cheap clicks.
+4. **Document the work.** Naming conventions, QA checklists and handoff notes mean someone else can pick up the account the next day.
+
+## Agency campaigns: Iovate Health Sciences {#iovate-health-sciences}
+
+I supported digital campaign execution for consumer nutrition brands under Iovate Health Sciences (MuscleTech, Six Star Pro Nutrition and Hydroxycut). My part of the work covered creative asset development, copy review, deck building, legal review coordination and cross-functional communication.
+
+**Tools:** Google Slides, creative briefs, copywriting, legal review workflows, campaign operations.
+
+[Open the Iovate summary deck &rarr;](deck-iovate.html){.btn-accent}
+
+**Why the process matters:** in categories like supplements every claim needs review, so a clear brief, version control and a tracked approval path keep campaigns on time.
+
+## Wellness Ranch SEO project {#wellness-ranch-seo}
+
+A seven-task on-page and technical SEO project for Wellness Ranch Equine Assisted Therapy, a nonprofit, completed with a team. I led the research framing and methodology and wrote the schema markup plan.
+
+- **Technical audit:** 87% site health with no critical errors, but 42 warnings and a mobile PageSpeed score of 65 against 92 on desktop.
+- **Content:** the homepage had 169 words against a competitor average of 920.
+- **Keywords and linking:** 92 keywords mapped to pages by intent, plus an internal linking plan.
+- **Images, schema and CTAs:** 25 of 97 images missing alt text, a JSON-LD plan for the Wix site, and buried calls to action on 8+ pages.
+
+**Tools:** SEMrush, Screaming Frog, Google PageSpeed Insights, Rich Results Test, Wix.
+
+[Open the SEO project deck &rarr;](deck-wellness-ranch.html){.btn-accent}
+
+## Experience that backs this up {#experience}
+
+::: timeline
+::: item
+<div class="when">2025 &ndash; present &middot; Pasadena, CA</div>
+
+### Marketing Intern, Performance & Strategy: Dominant Creative
+
+Supporting social content, email marketing and campaign reporting; building templates in Canva and compiling engagement reports to inform content strategy.
+:::
+::: item
+<div class="when">2023 &ndash; 2025 &middot; San Dimas, CA</div>
+
+### Performance Marketing & Growth Lead: Sandersbrian
+
+Ran multi-channel campaigns across paid social, email and landing pages, and reduced cost per lead by 25%.
+:::
+:::

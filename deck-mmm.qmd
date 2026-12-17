@@ -1,0 +1,52 @@
+---
+title: "Media Mix Modeling"
+description: "A simplified media mix model in R: adstock and Hill saturation transformations on 52 weeks of simulated data across six channels, with budget reallocation recommendations."
+---
+
+A regression-based media mix model (MMM) that estimates how six paid channels contribute to weekly revenue and recommends how to move budget between them. **Tools:** R, tidyverse, knitr, ggplot2, Quarto.
+
+::: btn-row
+<a class="btn-accent" href="https://mickyas.com/projects/media_mix_modeling_analysis">Read the full analysis on mickyas.com</a>
+:::
+
+## Approach
+
+1. **Adstock** (decay rate 0.5) so spend keeps working in the weeks after it runs.
+2. **Hill saturation** (alpha 1.2, gamma 50,000) so each extra dollar returns less than the last.
+3. **Linear regression** of weekly revenue on the transformed channel variables plus controls: promotions, price index, competitor index and seasonality.
+
+## Data
+
+Simulated weekly data for **52 weeks** and six channels. Because the data is simulated, this project demonstrates the method; it does not describe a real company's media performance.
+
+| Channel | Average weekly spend |
+|---|---:|
+| Paid Search | $66,518 |
+| Paid Social | $46,120 |
+| Video | $38,961 |
+| Display | $30,064 |
+| Influencer | $23,404 |
+| Email | $9,296 |
+
+## Results
+
+- **Fit:** R² 0.933, adjusted R² 0.915, F-statistic 50.6.
+- **Significant drivers:** promotion, seasonality and the price index.
+- **Channel coefficients:** most were not individually significant (Paid Search was closest, p = 0.076).
+
+## Budget recommendation (weekly)
+
+| Channel | Change |
+|---|---:|
+| Video | +$11,626 |
+| Influencer | +$7,021 |
+| Email | +$2,789 |
+| Paid Social | flat |
+| Display | −$1,481 |
+| Paid Search | −$19,955 |
+
+::: callout-note-box
+**Read with care.** The reallocation assumes the simulated model reflects the real campaign environment, and most channel effects were not statistically significant, so these moves are hypotheses to test with incrementality experiments, not settled answers.
+:::
+
+[Back to Marketing Analytics &rarr;](marketing-analytics.html#media-mix-modeling)

@@ -1,0 +1,34 @@
+---
+title: "Traffic Analytics: Audience & Pages"
+description: "Who visits mickyas.com and what they read: top pages, countries and browsers from the portfolio's GA4 data, Sep 17 to Dec 15, 2026."
+---
+
+Same 90-day window as the [overview](traffic-overview.html): **Sep 17 to Dec 15, 2026**.
+
+## Top pages
+
+![Page views by page: home page 58, iovate-health-sciences 7, wellness-ranch-seo 6, econometrics project 2, legacy wellness-ranch-seo.html 1](images/chart-pages.png){width=90%}
+
+{{< include _inc/pages.md >}}
+
+**Findings**
+
+- **The homepage takes 78% of views** (58 of 74), and 43 of 45 users saw it. People find the site, but few go deeper: there are about 1.6 views per active user.
+- **Visitors who open a project read it carefully.** The econometrics project page had only 2 views but the longest engagement of any page, about 2 minutes 6 seconds. Depth matters more than volume here.
+- **One legacy URL (`/projects/wellness-ranch-seo.html`) still receives traffic.** Two URLs for the same project split the data and can dilute SEO, so the fix is a redirect to the canonical page.
+
+## Where visitors are
+
+![Active users by country: United States 26, (not set) 6, Germany 3, Singapore 3, Iran 2, others 1 each](images/chart-countries.png){width=90%}
+
+- **The United States is 58% of users (26 of 45)** and accounts for 22 of the 24 engaged sessions, which matches a US job search.
+- **Most visitors outside the US did not engage.** Germany, Singapore, China, Hong Kong, France and Indonesia produced no engaged sessions. With such small counts I would not read this as geographic interest. It may include automated or crawler traffic, but I cannot confirm that from GA4 alone.
+- **Six users have an unknown country (`(not set)`)** and zero engaged sessions, which is another sign that part of the traffic is not human.
+
+## Browsers
+
+{{< include _inc/browsers.md >}}
+
+Chrome (30 users) and Safari (11 users) cover 91% of visitors, so those are the two browsers I test the site on first. Safari visitors engaged more (52.9%) than Chrome visitors (36.4%).
+
+*Back to the [overview](traffic-overview.html) or the [methodology & codebook &rarr;](traffic-methodology.html)*

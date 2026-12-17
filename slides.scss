@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+$body-bg: #0b0c10;
+$body-color: #e6e6ea;
+$link-color: #c6f24e;
+$presentation-heading-font: "Syne", "Inter", sans-serif;
+$presentation-heading-color: #ffffff;
+$presentation-heading-font-weight: 800;
+$presentation-font-size-root: 34px;
+$mainFont: "Inter", -apple-system, "Segoe UI", sans-serif;
+$selection-bg: #c6f24e;
+$selection-color: #0b0c10;
+
+/*-- scss:rules --*/
+.reveal .slide-number { color: #c6f24e; }
+.reveal h1, .reveal h2 { text-transform: none; letter-spacing: -0.01em; }
+.reveal .accent { color: #c6f24e; }
+.reveal .big { font-family: "Syne", sans-serif; font-weight: 800; font-size: 2.6em; color: #c6f24e; line-height: 1; }
+.reveal .muted { color: #a3a4ae; font-size: .7em; }
+.reveal table { font-size: .72em; margin: 0 auto; }
+.reveal table th { color: #c6f24e; text-transform: uppercase; font-size: .8em; letter-spacing: .06em; }
+.reveal pre { box-shadow: none; border: 1px solid #24262e; border-radius: 10px; width: 100%; }
+.reveal pre code { max-height: 560px; font-size: .62em; }
+.reveal .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: center; }
+.reveal .cards > div { background: #14151b; border: 1px solid #24262e; border-radius: 14px; padding: 18px 10px; }
+.reveal .title-slide h1 { font-size: 1.9em; }
+.reveal .tag { color:#c6f24e; font-size:.5em; letter-spacing:.18em; text-transform:uppercase; font-weight:600; }

@@ -1,0 +1,9 @@
+docs/
+.quarto/
+_site/
+*_files/
+.Rproj.user/
+.Rhistory
+.DS_Store
+
+/.quarto/

@@ -1,0 +1,75 @@
+---
+title: "Iovate Health Sciences: Q1 Creative Overview"
+subtitle: "MuscleTech · Six Star · Hydroxycut · campaign scope and funnel structure"
+author: "Mickyas Shawel · Dominant Creative"
+description: "Summary of a Q1 creative program for three Iovate Health Sciences brands: scoped deliverables, two-phase plan, funnel-based asset structure and legal review."
+format:
+  revealjs:
+    theme: [dark, slides.scss]
+    css: styles.css
+    slide-number: true
+    transition: fade
+    controls: true
+    progress: true
+    hash: true
+    footer: "Mickyas Shawel · Marketing Data & Analytics · mickyas.com"
+    include-in-header: header.html
+---
+
+## The engagement
+
+A Q1 creative program for three consumer nutrition brands under **Iovate Health Sciences**, delivered through **Dominant Creative**:
+
+- **MuscleTech**
+- **Six Star**
+- **Hydroxycut**
+
+<span class="muted">Summary of scope and process. Client creative and copy are not shown.</span>
+
+## Two phases
+
+::: {.cards}
+::: {}
+<div class="accent">Phase 1</div><div class="muted">January launch release (awareness)</div>
+:::
+::: {}
+<div class="accent">Phase 2</div><div class="muted">Feb/March refresh shifting to visible payoff</div>
+:::
+:::
+
+<br>
+
+- Phase 1 had no shoot or post-production budget; the talent and product asset library was insufficient, so the team **combined stock and client assets with heavy retouching and color work**
+- Phase 2 messaging: discipline plus clean science leads to progress, confidence and momentum
+
+## Scoped deliverables (per brand)
+
+| Channel | Scope |
+|---|---|
+| Online video | Awareness, consideration and conversion spots in YouTube and Meta sizes; about 6 unique spots (20 to 23 assets) at launch, 3 (10 assets) in the refresh |
+| Retail media | :15 CTV (Walmart) and :15 website-CTA video |
+| Paid and organic social | Carousel and static ads in multiple sizes; 51 assets at launch, 33 in the refresh |
+| Display | IAB banners in 4 sizes |
+| Landing page | Concepts and recommendations; client built in-house |
+| Email | Produced by the client in-house |
+| Earned media idea | Concept presented; execution pending budget |
+
+## Funnel-based asset structure
+
+Every channel's creative was organized by funnel stage, with a distinct message and call to action at each:
+
+1. **Top of funnel:** brand and credibility
+2. **Middle of funnel:** science and proof
+3. **Bottom of funnel:** direct call to try the product
+
+Assets were built in 1x1 and 4x5 for social, with carousels mapped to the same three stages.
+
+## Compliance
+
+Supplement advertising needs **legal review on every claim**. Assets carried required disclaimers, so briefs, version control and a tracked approval path kept the schedule on track.
+
+## Takeaways
+
+- Scope clarity per channel and per phase prevents rework
+- A funnel-stage structure makes testing and reporting straightforward
+- Constrained asset libraries can still ship with disciplined post-production

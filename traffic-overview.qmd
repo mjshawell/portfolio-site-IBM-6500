@@ -1,0 +1,60 @@
+---
+title: "Traffic Analytics: Overview"
+description: "Real GA4 traffic analytics for the mickyas.com portfolio, Sep 17 to Dec 15, 2026: sessions, users, engagement and acquisition channels, with findings and a growth plan."
+---
+
+::: callout-note-box
+**About this data.** These are real numbers from the Google Analytics 4 property for my portfolio at [mickyas.com](https://mickyas.com), covering **Sep 17 to Dec 15, 2026** (90 days). The site is early-stage and traffic is small, so I treat this as a **baseline**: what is working, what is not, and what I will change. See the [methodology & codebook](traffic-methodology.html) for how the data was collected.
+:::
+
+## Key metrics (last 90 days)
+
+::: stat-grid
+::: stat
+<div class="n">55</div>
+<div class="l">sessions</div>
+:::
+::: stat
+<div class="n">45</div>
+<div class="l">active users (42 new)</div>
+:::
+::: stat
+<div class="n">74</div>
+<div class="l">page views</div>
+:::
+::: stat
+<div class="n">43.6%</div>
+<div class="l">engagement rate (24 of 55 sessions)</div>
+:::
+:::
+
+Average engagement time per session was **30 seconds**, with **277 events** and **3 key events** in the period.
+
+## Where visitors come from
+
+![Sessions by channel: Direct 33, Organic Social 11, Paid Search 4, Referral 4, Unassigned 2, Organic Search 1](images/chart-channels.png){width=90%}
+
+{{< include _inc/channels.md >}}
+
+## What the data says
+
+1. **Direct traffic dominates (60% of sessions).** That fits a portfolio that I share by link in applications and messages. It also means I cannot yet tell *which* sources drove those visits. Adding UTM parameters to every link I share is the first fix.
+2. **Organic social is the second source (20%) but the least engaged.** Eleven sessions averaged about 10 seconds of engagement, so people clicked through and left quickly. The landing experience or the context of the post may not match what visitors expected.
+3. **Referral traffic is small but the most engaged.** Four sessions averaged 66 seconds. Visitors who arrive from another site stay longer, which makes referral placements (profiles, project write-ups, directory listings) worth pursuing.
+4. **Organic search is almost zero (1 session).** The site is new and not yet earning search visibility. GA4 itself recommends linking Search Console for this property.
+5. **All 3 key events came from direct traffic**, a 9.1% key-event rate for that channel. With so few events the rate is directional only.
+
+::: callout-note-box
+**Data quality note.** Four sessions are attributed to *Paid Search* and two are *Unassigned*, even though I run no paid ads for this site. Likely causes are mis-tagged links or referrer handling, and I have not yet confirmed which. This is a reminder to audit link tagging before trusting channel reports.
+:::
+
+## What I am doing about it
+
+| Finding | Action |
+|---|---|
+| Source of Direct traffic is invisible | Add UTM parameters to every shared link; use a consistent naming convention |
+| Organic social sessions bounce quickly | Link directly to the most relevant project page instead of the homepage |
+| Search traffic is nearly zero | Submit the sitemap, link Search Console, and add descriptive titles and meta descriptions on every page |
+| Small sample | Re-pull the data monthly and review trends after 6 months, not 90 days |
+
+*Next: [audience and top pages &rarr;](traffic-audience.html)*

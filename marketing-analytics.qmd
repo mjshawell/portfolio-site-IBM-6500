@@ -1,0 +1,84 @@
+---
+title: "Marketing Analytics"
+description: "Marketing analytics case studies by Mickyas Shawel: a GA4 analytics mart in BigQuery, media mix modeling in R, a Tableau attribution dashboard, and regression analysis of campaign performance."
+---
+
+This is the core of my portfolio: building the data layer, validating it, and turning it into answers a marketing team can act on.
+
+## GA4 Analytics Mart v1 {#ga4-analytics-mart-v1}
+
+::: callout-note-box
+**One line:** I turned 4.3 million raw GA4 events into a session-level mart and a daily KPI view in BigQuery, then proved the totals match the raw export.
+:::
+
+**The problem.** The GA4 export stores one row per event with most useful fields buried in a repeated `event_params` record. Every report needs the same `UNNEST` logic, and small differences produce numbers that do not match across a team.
+
+**The design.** Two BigQuery views built on Google's public GA4 sample e-commerce dataset (Nov 1, 2020 to Jan 31, 2021):
+
+| View | Grain (one row per...) | Purpose |
+|---|---|---|
+| `mart_sessions` | Session (`user_pseudo_id` + `ga_session_id`) | Flexible analysis by channel, landing page, device and country |
+| `mart_daily_kpis` | Day × channel group × device | Fast, additive KPIs for Looker Studio with no `UNNEST` |
+
+**Validation.** Every total was reconciled to the raw events:
+
+| Check | Raw export | Mart |
+|---|---:|---:|
+| Events | 4,295,584 | 4,295,584 |
+| Page views | 1,350,428 | 1,350,428 |
+| Purchase events | 5,692 | 5,692 |
+| Revenue (USD) | 362,165.0 | 362,165.0 |
+| Days covered | 92 | 92 |
+
+**A bug the validation caught.** My first transaction count was 5,258 against 4,451 distinct IDs in the raw data. The cause: 883 purchase events carried the literal transaction ID `(not set)` and 23 were NULL. I excluded those from `transactions`, added a separate `purchase_events` field, and re-ran the checks. The mart now shows 4,466 transactions against 4,451 distinct IDs in the raw data, a +0.34% difference that I documented as a known limitation.
+
+**What the data shows.** Of 360,129 sessions, 21.4% viewed an item, 4.2% added to cart, 3.1% began checkout and **1.35% purchased**. About 41% of purchasing sessions had no `add_to_cart` event in the same session, so the funnel should be read as step reach, not step-to-step conversion.
+
+![Share of sessions reaching each funnel step: 100% sessions, 21.39% view_item, 4.22% add_to_cart, 3.08% begin_checkout, 1.35% purchase](images/chart-funnel.png){width=90%}
+
+**Caveats I documented:** traffic source in the sample export is user-level first touch, not session-level; revenue sums raw purchase events, so repeated events for one transaction can inflate it compared with GA4's interface; and `users` is not additive across rows.
+
+[Open the deck for this project &rarr;](case-study-deck.html){.btn-accent} [Full Milestone 5 report &rarr;](https://mjshawell.github.io/ibm-6500/Shawel-Mickyas-M05-Analytics-Mart.html){.btn-ghost}
+
+## Advanced BigQuery for GA4 {#advanced-bigquery}
+
+Alongside the mart, I worked through intermediate and advanced BigQuery patterns on the same dataset and documented each query with its output:
+
+- **CTEs** to structure logic (total vs. new users)
+- **`UNNEST`** two ways: scalar extraction from `event_params`, and flattening `items`, where the grain changes from event to item row
+- **`ARRAY_AGG` / `STRING_AGG`** to build session-level cart summaries
+- **`LEFT JOIN`** of daily users to daily purchases for a conversion rate, with `NULLIF` to protect against division by zero
+- **Window functions** with `QUALIFY` for top-N events per day and a rolling 7-day average of purchases
+- **`APPROX_COUNT_DISTINCT`** for cost-efficient distinct counts
+
+[Read the Lecture 2 report &rarr;](https://mjshawell.github.io/ibm-6500/Mickyas-Shawel-lecture2-ga4.html)
+
+## Media Mix Modeling {#media-mix-modeling}
+
+I developed a **media mix model** using regression analysis in R to evaluate channel effectiveness, estimate each channel's revenue contribution and inform budget allocation. The accompanying coursework analysis covered the ideas that make MMM more than a regression: **diminishing returns**, **adstock** (carry-over effects), **channel interaction effects** and **incrementality**.
+
+**Tools:** R, RStudio, Quarto, regression analysis, budget optimization, data visualization.
+
+- **Data:** simulated weekly data for 52 weeks across six channels (Paid Search, Paid Social, Display, Video, Influencer, Email), with promotion, price, competitor and seasonality controls.
+- **Method:** adstock transformation (decay 0.5) and Hill saturation for diminishing returns, then a linear regression of revenue on the transformed channels and controls.
+- **Fit:** R² 0.933, adjusted R² 0.915. Promotion, seasonality and price were significant; most individual channel coefficients were not, so the budget recommendations are tentative.
+
+[Open the MMM write-up &rarr;](deck-mmm.html){.btn-accent}
+
+## Marketing attribution dashboard {#attribution-dashboard}
+
+An interactive KPI and attribution dashboard in **Tableau** (with GA4, Looker Studio and Google Sheets as supporting tools). The Meridian CloudOps workbook, built on a fictional B2B SaaS dataset, includes 14 worksheets, 2 parameters, 12 calculated fields, a dashboard with filter actions and a five-point Tableau Story.
+
+[See the story and download the workbook &rarr;](dashboard-tableau.html){.btn-accent}
+
+## Regression analysis of campaign performance {#econometrics}
+
+For a graduate econometrics course (IBM 6510), our team asked: **what drives conversion rates in digital marketing campaigns?** We used OLS regression in R on a Kaggle campaign-performance dataset (200,000 campaigns) and delivered a Quarto report and a RevealJS presentation. The course work also covered omitted variable bias, heteroskedasticity, interaction terms and threats to internal validity, the issues that decide whether a marketing regression can be trusted.
+
+[View the RevealJS deck &rarr;](deck-regression.html){.btn-accent}
+
+## Learning & certifications {#learning}
+
+::: chips
+<span>DataCamp: Introduction to SQL</span><span>DataCamp: Introduction to BigQuery</span><span>DataCamp: Intermediate SQL</span><span>LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio</span><span>Google Analytics 4</span><span>Campaign Manager 360</span><span>HubSpot Reporting</span><span>Excel PivotTables (Maven Analytics)</span>
+:::

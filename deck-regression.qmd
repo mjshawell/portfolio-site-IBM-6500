@@ -1,0 +1,43 @@
+---
+title: "Deck: What Drives Conversion Rates?"
+description: "RevealJS presentation for IBM 6510 Econometrics: OLS regression on 200,000 digital marketing campaigns with robust standard errors, diagnostics and robustness checks."
+---
+
+**IBM 6510 Econometrics** · Team: Luis Berumen, Mickyas Shawel, Aldo Naranjo, Jake Evans · May 2026 · My role: **model specification**.
+
+::: {.callout-note-box}
+**Question:** How do engagement, exposure and cost efficiency influence conversion rates across digital marketing campaigns?
+:::
+
+<iframe src="https://rstudio-pubs-static.s3.amazonaws.com/1438885_beae7aed1dbd4ae28ff2173d40fc2f79.html" title="RevealJS deck: Digital Marketing Campaign Performance" style="width:100%; height:520px; border:1px solid #24262e; border-radius:12px;" loading="lazy" allowfullscreen></iframe>
+
+::: btn-row
+<a class="btn-accent" href="https://rstudio-pubs-static.s3.amazonaws.com/1438885_beae7aed1dbd4ae28ff2173d40fc2f79.html">Open full screen</a>
+<a class="btn-ghost" href="https://rpubs.com/mshawel/1438885">View on RPubs</a>
+:::
+
+## Summary of the project
+
+| | |
+|---|---|
+| **Dependent variable** | Conversion rate |
+| **Key variables** | Clicks, impressions, engagement score |
+| **Controls** | Acquisition cost, duration, campaign type, channel used |
+| **Data** | Kaggle marketing campaign performance dataset, N = 200,000, cross-sectional, 8 of 16 variables used |
+| **Estimation** | OLS with heteroskedasticity-robust (HC1) standard errors |
+| **Tools** | R, Quarto, RevealJS |
+
+## What we found
+
+- **No variable significantly explains conversion rate.** All coefficients were near zero and adjusted R² was about 0.
+- **The result held across robustness checks**, such as dropping variables or restricting the sample.
+- **Diagnostics were clean:** the Breusch-Pagan test showed homoscedasticity, all VIFs were about 1.0, and there were no outliers.
+- **The Influencer dummy was marginally significant at 10%.** We treated this as a likely large-sample artifact rather than a finding.
+
+## Why the null result is the honest result
+
+The dataset is **synthetic**, and its variables appear to have been generated independently, so a well-specified model should return nothing. We said so explicitly in the deck and listed the threats to validity: omitted variable bias, functional form, measurement error in the engagement score, sample selection and simultaneous causality.
+
+The practical recommendation: before optimizing campaign mix, invest in tracking that links ad exposure to individual-level conversions. The specification, cleaning pipeline and diagnostics are a reusable framework for real campaign data. Next steps we proposed were log transformations, interaction terms (for example engagement score × campaign type) and instrumental variables.
+
+[Back to Marketing Analytics &rarr;](marketing-analytics.html#econometrics)

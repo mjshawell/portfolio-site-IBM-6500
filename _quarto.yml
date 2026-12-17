@@ -1,0 +1,85 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - robots.txt
+    - .nojekyll
+    - data/*.csv
+    - Mickyas-Shawel-Resume.pdf
+    - Meridian-CloudOps-Dashboard.twbx
+
+website:
+  title: "Mickyas Shawel"
+  site-url: "https://mjshawell.github.io/portfolio-site-IBM-6500"
+  repo-url: "https://github.com/mjshawell/portfolio-site-IBM-6500"
+  description: "Portfolio of Mickyas Shawel, a Los Angeles marketing data and analytics professional: GA4, BigQuery, SQL, R, Tableau, paid media and SEO."
+  favicon: images/favicon.png
+  open-graph:
+    locale: en_US
+    site-name: "Mickyas Shawel | Marketing Data & Analytics"
+    image: images/og-image.jpg
+  twitter-card:
+    card-style: summary_large_image
+    image: images/og-image.jpg
+  # To track this site in GA4, paste its Measurement ID below (create a web data stream first)
+  # google-analytics: "G-XXXXXXXXXX"
+  page-footer:
+    left: "© 2026 Mickyas Shawel"
+    right:
+      - text: "GitHub"
+        href: "https://github.com/mjshawell/portfolio-site-IBM-6500"
+      - text: "mickyas.com"
+        href: "https://mickyas.com"
+  navbar:
+    logo: images/favicon.png
+    title: "Mickyas Shawel"
+    background: "#0b0c10"
+    pinned: true
+    search: false
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Digital Marketing"
+        href: digital-marketing.qmd
+      - text: "Marketing Analytics"
+        href: marketing-analytics.qmd
+      - text: "Resume"
+        href: resume.qmd
+      - text: "Decks & Dashboards"
+        menu:
+          - text: "GA4 Analytics Mart (RevealJS)"
+            href: case-study-deck.qmd
+          - text: "Wellness Ranch SEO (RevealJS)"
+            href: deck-wellness-ranch.qmd
+          - text: "Iovate Q1 Creative (RevealJS)"
+            href: deck-iovate.qmd
+          - text: "Regression: Campaign Performance (RevealJS)"
+            href: deck-regression.qmd
+          - text: "Media Mix Modeling"
+            href: deck-mmm.qmd
+          - text: "Tableau Attribution Dashboard"
+            href: dashboard-tableau.qmd
+      - text: "Traffic Analytics"
+        menu:
+          - text: "Traffic Overview"
+            href: traffic-overview.qmd
+          - text: "Audience & Pages"
+            href: traffic-audience.qmd
+          - text: "Methodology & Codebook"
+            href: traffic-methodology.qmd
+    tools:
+      - icon: github
+        href: https://github.com/mjshawell
+        aria-label: "GitHub profile"
+
+format:
+  html:
+    theme: [darkly, styles.scss]
+    css: styles.css
+    toc: false
+    lang: en
+    canonical-url: true
+    include-in-header: header.html
+    link-external-icon: false
+    link-external-newwindow: true
+    smooth-scroll: true

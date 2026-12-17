@@ -1,0 +1,33 @@
+---
+title: "Tableau Attribution Dashboard: Meridian CloudOps"
+description: "Interactive Tableau pipeline and attribution dashboard for a fictional B2B SaaS company, with a five-point data story on channel win rates, CAC efficiency and account risk."
+---
+
+An interactive KPI and attribution dashboard built in **Tableau** on a **fictional B2B SaaS dataset** (Meridian CloudOps). GA4, Looker Studio and Google Sheets supported the work.
+
+::: btn-row
+<a class="btn-accent" href="Meridian-CloudOps-Dashboard.twbx" download>Download the Tableau workbook (.twbx)</a>
+:::
+
+*Open the workbook in Tableau Desktop or Tableau Reader. A Tableau Public link can be added here once the workbook is published.*
+
+## What is in the workbook
+
+- **14 worksheets:** Monthly Pipeline, Pipeline Overview, Pipeline Velocity, Win Rate by Channel, Volume vs. Win Rate, CAC Efficiency by Channel, Cohort Win Rate Heatmap, Industry × Region Heatmap, ARR Distribution by Tier, ARR vs. Cycle Time, Discount vs. Renewal, Account Manager Performance, Risk Segmentation and Metric Explorer
+- **2 parameters** (a metric selector and an ARR threshold) and **12 calculated fields**, including CAC efficiency, win rate and pipeline velocity
+- **One dashboard** with filter actions (click a channel to filter the other views)
+- **A five-point Tableau Story**
+
+## The story, point by point
+
+1. **Meridian's pipeline grew steadily, but win rates vary dramatically by channel.**
+2. **Paid Digital generates the most pipeline but converts at only 11.6%**, about one-third the rate of Partner Referral.
+3. **Partner Referral costs $0.04 per ARR dollar versus $0.12 for Outbound Sales**, a 3x efficiency gap.
+4. **A significant portion of ARR sits in At-Risk accounts** that need immediate Customer Success intervention.
+5. **An interactive view** to explore pipeline dynamics by channel, industry and deal size.
+
+::: callout-note-box
+**Why it matters for marketing.** Volume is not efficiency. A channel that fills the pipeline can still be the most expensive way to win revenue, which is the core question of attribution and budget allocation.
+:::
+
+[Back to Marketing Analytics &rarr;](marketing-analytics.html#attribution-dashboard)

@@ -1,0 +1,71 @@
+---
+title: "Traffic Analytics: Methodology & Codebook"
+description: "How the portfolio traffic data was collected from GA4, with a codebook defining every field, limitations, and how to refresh the analysis."
+---
+
+## Data source
+
+| Item | Detail |
+|---|---|
+| Tool | Google Analytics 4 (GA4) |
+| Property | Portfolio property for [mickyas.com](https://mickyas.com) |
+| Date range | Sep 17, 2026 to Dec 15, 2026 (last 90 days at the time of the pull) |
+| Pulled on | Dec 16, 2026 |
+| Reports used | Traffic acquisition (session primary channel group), Pages and screens (page path), Demographic details (country), Tech details (browser) |
+| Sampling | GA4 reported that each report used 100% of available data |
+| Date range filter | None beyond the 90-day range; All Users segment |
+
+## Process
+
+1. Open each standard GA4 report with the date range set to the last 90 days.
+2. Copy the table values into the CSV files in the `data/` folder of the repository, one file per report.
+3. Run `python scripts/make_charts.py` to rebuild the chart images and table snippets from those CSV files, then re-render the site with `quarto render`.
+
+To refresh the numbers, repeat steps 1 and 2 with a new date range and re-render the site.
+
+## Codebook
+
+| File | Field | Definition |
+|---|---|---|
+| `channels.csv` | `channel` | GA4 default channel group for the session's primary source |
+| | `sessions` | Number of sessions that began in the period |
+| | `engaged_sessions` | Sessions lasting 10+ seconds, or with a key event, or with 2+ page views (GA4 definition) |
+| | `engagement_rate_pct` | `engaged_sessions / sessions` × 100 |
+| | `avg_engagement_sec` | Average engagement time per session, in seconds |
+| | `events_per_session` | Events divided by sessions |
+| | `key_events` | Events marked as key events (conversions) in GA4 |
+| `pages.csv` | `page_path` | URL path of the page, without the domain |
+| | `views` | Number of times the page was viewed |
+| | `active_users` | Users with an engaged session who viewed the page |
+| | `avg_engagement_sec` | Average engagement time per active user, in seconds |
+| `countries.csv` | `country` | Country derived from IP address; `(not set)` means GA4 could not determine it |
+| | `active_users` | Users with an engaged session or a first visit during the period |
+| | `new_users` | Users whose first visit was in the period |
+| | `engaged_sessions` | As above |
+| `browsers.csv` | `browser` | Browser reported by the user agent |
+| | other fields | As above |
+| `summary.csv` | `metric`, `value` | Property-level totals for the same 90 days |
+
+## Limitations
+
+- **Small sample.** With 55 sessions, percentages move a lot when a single visit changes. Treat them as directional.
+- **Possible non-human traffic.** GA4 filters known bots but not all automated traffic. Low-engagement sessions from unusual countries may be crawlers.
+- **Channel attribution may be imperfect.** The Paid Search and Unassigned sessions (6 of 55) do not match any campaign I run, which points to link tagging or referrer issues.
+- **Manual collection.** Values were copied from the GA4 interface rather than pulled through the API, so the pull should be re-done and spot-checked before each update.
+- **Consent and privacy.** No personal data is published. GA4 collects pseudonymous identifiers and approximate location.
+
+## Optional: refreshing the data with the GA4 Data API in R
+
+The chunk below is shown for reference and is not executed when this site renders. It needs a Google account with access to the property and the property ID.
+
+```{.r}
+library(googleAnalyticsR)
+ga_auth()
+channels <- ga_data(
+  propertyId = "YOUR_PROPERTY_ID",
+  metrics    = c("sessions", "engagedSessions", "keyEvents"),
+  dimensions = c("sessionDefaultChannelGroup"),
+  date_range = c("2026-09-17", "2026-12-15")
+)
+readr::write_csv(channels, "data/channels.csv")
+```

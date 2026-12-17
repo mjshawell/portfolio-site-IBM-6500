@@ -1,0 +1,81 @@
+---
+title: "Resume"
+description: "Resume of Mickyas Shawel: Marketing Data & Analytics professional with experience at Sandersbrian, Dominant Creative, CCIDM at Cal Poly Pomona and TrynaGo."
+---
+
+**Mickyas Shawel** · Los Angeles, CA · [mjshawell@gmail.com](mailto:mjshawell@gmail.com) · [mickyas.com](https://mickyas.com) · [GitHub](https://github.com/mjshawell)
+
+::: btn-row
+<a class="btn-accent" href="Mickyas-Shawel-Resume.pdf">Download PDF</a>
+:::
+
+## Summary
+
+Marketing data and analytics professional with 3+ years of experience across paid media, social content, email marketing and campaign analytics. Builds reusable analytics layers in BigQuery, validates tracking in GA4, and reports in Looker Studio and Tableau. Reduced cost per lead by 25% through structured paid media optimization. Completing an M.S. in Digital Marketing at Cal Poly Pomona (expected 2026).
+
+## Experience
+
+::: timeline
+::: item
+<div class="when">Cal Poly Pomona &middot; Pomona, CA</div>
+
+### Marketing Analytics Specialist, Center for Customer Insights and Digital Marketing (CCIDM)
+
+Marketing analytics support for the center.
+:::
+::: item
+<div class="when">2025 &ndash; Present &middot; Pasadena, CA</div>
+
+### Marketing Intern, Performance & Strategy: Dominant Creative
+
+- Support social media content development: researching trends, drafting copy and building visual templates in Canva aligned with client brand guidelines
+- Assist with content across Facebook, Instagram and other platforms and compile engagement reports that inform content strategy
+- Contribute to email marketing, including newsletter content and campaign scheduling
+- Run keyword and audience research for paid and organic strategy
+:::
+::: item
+<div class="when">2023 &ndash; 2025 &middot; San Dimas, CA</div>
+
+### Performance Marketing & Growth Lead: Sandersbrian
+
+- Developed and ran multi-channel campaigns across paid social, email and landing pages with consistent brand voice
+- Created and edited short-form video content for social media
+- Built and maintained a content calendar aligned with campaign goals and launches
+- Wrote email copy, built templates and supported automation workflows
+- Monitored CTR, open rate, reach and engagement; recommended data-driven optimizations
+- **Reduced cost per lead by 25%** through structured paid media optimization
+:::
+::: item
+<div class="when">Consulting</div>
+
+### Wellness Ranch Therapy (Wellness Ranch Equine Assisted Therapy)
+
+SEO audit, keyword strategy, structured data and a technical optimization framework; digital growth strategy including audience segmentation, content flow design and analytics tracking.
+:::
+::: item
+<div class="when">Startup</div>
+
+### Co-Founder & Chief Marketing Officer: TrynaGo
+
+Social plans discovery app; marketing and launch strategy, plus a conceptual recommendation and event discovery architecture (SQL, R, React, Figma).
+:::
+:::
+
+## Education
+
+- **M.S., Digital Marketing**, California State Polytechnic University, Pomona. Expected 2026
+- **B.S., Business Administration, Marketing Management**, California State Polytechnic University, Pomona
+
+## Certifications
+
+Google Analytics 4 · Google Ads · Campaign Manager 360 · HubSpot (Reporting, Inbound) · Hootsuite · Semrush · The Trade Desk Edge · Excel PivotTables (Maven Analytics) · DataCamp SQL (Introduction to SQL, Introduction to BigQuery, Intermediate SQL) · LinkedIn Learning: Data Analytics with Google Cloud BigQuery and Looker Studio
+
+## Technical skills
+
+| Area | Tools |
+|---|---|
+| Analytics & data | GA4, BigQuery, SQL, Looker Studio, Tableau, R, Quarto, Excel, Google Sheets |
+| Modeling | Regression (OLS), media mix modeling, attribution concepts |
+| Paid & social | Meta Ads, Google Ads, Campaign Manager 360, Hootsuite, Canva |
+| SEO & email | Semrush, Google Search Console, schema markup, HubSpot |
+| Tracking & QA | Meta Pixel, GA4 event validation, UTM governance |

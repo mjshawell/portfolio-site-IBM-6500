@@ -1,0 +1,121 @@
+---
+title: "Wellness Ranch Equine Assisted Therapy: SEO Project"
+subtitle: "On-page SEO and site optimization for a nonprofit · team project"
+author: "Luis Berumen · Mickyas Shawel · Aldo Naranjo · Jake Evans · Sandy · Alexa"
+description: "RevealJS summary of a seven-task SEO audit for Wellness Ranch Equine Assisted Therapy: technical audit, keyword mapping, on-page, internal linking, image SEO, schema and CTA optimization."
+format:
+  revealjs:
+    theme: [dark, slides.scss]
+    css: styles.css
+    slide-number: true
+    transition: fade
+    controls: true
+    progress: true
+    hash: true
+    footer: "Mickyas Shawel · Marketing Data & Analytics · mickyas.com"
+    include-in-header: header.html
+---
+
+## The project
+
+Wellness Ranch Therapy is a **nonprofit** offering equine assisted therapy.
+
+- **Focus:** on-page SEO and site optimization
+- **Tools:** SEMrush, Screaming Frog, Google PageSpeed Insights, Google Rich Results Test and the Schema.org Validator
+- **Finding in one line:** a strong technical foundation, held back by **thin content, weak keyword alignment and poor mobile performance**
+
+::: notes
+Team project; I worked on the research framing, methodology and the schema markup plan.
+:::
+
+## Seven tasks
+
+::: {.cards}
+::: {}
+<div class="accent">1</div><div class="muted">Technical audit</div>
+:::
+::: {}
+<div class="accent">2</div><div class="muted">Keyword mapping</div>
+:::
+::: {}
+<div class="accent">3</div><div class="muted">On-page content</div>
+:::
+::: {}
+<div class="accent">4</div><div class="muted">Internal linking</div>
+:::
+::: {}
+<div class="accent">5</div><div class="muted">Image SEO</div>
+:::
+::: {}
+<div class="accent">6</div><div class="muted">Schema markup</div>
+:::
+::: {}
+<div class="accent">7</div><div class="muted">CTA and conversion</div>
+:::
+:::
+
+<br>
+
+**Central question:** which technical, content and on-page factors affect search visibility, and how do we improve overall site performance?
+
+## Technical audit
+
+::: {.cards}
+::: {}
+<div class="big">87%</div>
+<div class="muted">SEMrush site health, 0 critical errors</div>
+:::
+::: {}
+<div class="big">42</div>
+<div class="muted">warnings, incl. 22 pages with low text-to-HTML ratio</div>
+:::
+::: {}
+<div class="big">65 vs 92</div>
+<div class="muted">mobile vs desktop PageSpeed</div>
+:::
+:::
+
+<br>
+
+**Fix:** compress images, reduce JS/CSS, expand thin content. The 27-point mobile gap is a top priority.
+
+## Keywords and on-page content
+
+- **92 keywords** mapped to pages by intent, with difficulty and cost-per-click; average keyword difficulty **39.74%**; mostly informational and commercial intent
+- **Homepage is 169 words** against a competitor average of **920**
+- Target terms "equine therapy" and "wellness ranch" were underdeveloped
+
+**Fix:** rewrite title and meta, make the H1 include "Equine Therapy in Rancho Cucamonga", expand homepage copy, target long-tail and local terms.
+
+## Internal linking, images, schema
+
+| Area | Finding | Fix |
+|---|---|---|
+| Internal links | 83% of pages reachable in one click; some orphaned pages | Contextual links to Services, Blog, FAQ, Contact, Donation |
+| Images | 97 audited: 25 missing alt text, 6 alt over 100 characters, 30 missing size attributes | Concise alt text, define dimensions |
+| Schema | Structured data missing | LocalBusiness/Nonprofit, FAQPage, BreadcrumbList, Article via JSON-LD in Wix |
+
+## CTA and conversion
+
+- "Book Today" and "Donate" exist but are **buried, vague or below the fold on 8+ pages**
+- Missed opportunities on About, Meet the Team, FAQ, Services, Blog and Donations
+
+**Fix:** clear CTAs above the fold, direct language, short paths to book, donate, volunteer and contact.
+
+## Limitations and next steps
+
+- No GA4 access, so findings rest on SEO fundamentals, not behavioral data
+- SEMrush free tier (Screaming Frog filled gaps); Wix limits image size attributes
+- CTA audit was by observation, not click or scroll data
+
+**Next:** install GA4, monitor Core Web Vitals in Search Console, re-audit images, validate schema after implementation, deeper competitor benchmarking.
+
+## Takeaways
+
+1. A solid base: 87% site health and no critical errors
+2. **Mobile speed and thin content** are the top fixes
+3. Long-tail and local keywords are the biggest opportunity
+4. Schema, alt text and internal links compound over time
+5. Better CTA placement can lift bookings, donations and engagement
+
+<span class="muted">Back to Digital Marketing</span>
